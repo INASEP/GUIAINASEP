@@ -936,6 +936,89 @@
   #inasepOverlay .error{ color:#e57373; font-size:.85rem; min-height:1.2em; }
   #inasepContenido{ display:none; }
 </style>
+
+<style id="ajustes-responsivo">
+  /* ===== AJUSTES RESPONSIVOS (móvil) ===== */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
+  body { font-size: 1rem; overflow-x: hidden; overflow-wrap: break-word; }
+  img, video { max-width: 100%; height: auto; }
+  .docs-list li, .doc-info, .instruccion, .alerta, .alerta-roja { min-width: 0; overflow-wrap: anywhere; }
+  .doc-row { flex-wrap: wrap; }
+  .doc-info { flex: 1 1 200px; }
+
+  /* Tablet y celulares: todo el texto escala junto (rem) */
+  @media (max-width: 768px) {
+    html { font-size: 17px; }
+    .container { padding: 2rem 1rem 3rem; }
+  }
+
+  /* Celulares */
+  @media (max-width: 540px) {
+    html { font-size: 18px; }              /* letra más grande, no más chica */
+    body { line-height: 1.7; }
+
+    .hero { padding: 2.4rem 1.1rem 2.2rem; }
+    .hero h1 { font-size: 1.75rem; }
+    .hero-desc, .hero-aviso { font-size: .95rem; }
+    .banner-cursos { font-size: .9rem; }
+
+    .paso { margin-bottom: 1.6rem; }
+    .paso-header { padding: 1rem 1rem; gap: .85rem; }
+    .paso-num { min-width: 42px; height: 42px; }
+    .paso-title { font-size: 1.05rem; }
+    .paso-subtitle { font-size: .85rem; }
+    .paso-body { padding: 1.1rem 1rem 1.3rem; }
+
+    .instruccion { font-size: 1rem; }
+    .alerta, .alerta-roja { font-size: .95rem; padding: .95rem 1rem; }
+
+    /* Capturas: se ajustan al ancho real del paso-body (antes se salían) */
+    .captura { margin: 1.2rem -1rem 0; }
+    .captura:first-child { margin-top: -1.1rem; }
+    .captura-label { font-size: .72rem; padding: .6rem .8rem; }
+
+    /* Documentos: etiqueta debajo del título, texto legible */
+    .doc-row { gap: .7rem; }
+    .doc-info { flex: 1 1 calc(100% - 50px); }
+    .doc-name { font-size: 1rem; }
+    .doc-desc { font-size: .9rem; }
+    .badge-o, .badge-p { font-size: .72rem; margin-left: 46px; }
+    .docs-list li { padding: .9rem .85rem; }
+
+    /* Preguntas apiladas, sin que el Sí/No quede apretado */
+    .pregunta-box { padding: .3rem 1rem; }
+    .pregunta-box p { flex-direction: column; gap: .3rem; font-size: .95rem; }
+    .pregunta-box p strong { white-space: normal; }
+
+    /* Botones grandes y fáciles de tocar */
+    .btn-dl, .btn-firma {
+      display: flex; justify-content: center; width: 100%;
+      margin-left: 0; font-size: .95rem; padding: .8rem 1rem; min-height: 48px;
+    }
+    .btn-mini { font-size: .9rem; padding: .7rem 1rem; min-height: 44px; }
+    .prep-toggle { font-size: .9rem; padding: .75rem .9rem; text-align: left; }
+    .prep-hint, .prep-count { font-size: .9rem; }
+    .prep-thumb { width: 72px; height: 90px; }
+
+    .curso-card h3 { font-size: 1.05rem; }
+    .curso-card p { font-size: .9rem; }
+    .btn-wa { width: 100%; justify-content: center; text-align: left; padding: .85rem 1.2rem; }
+
+    .cierre { padding: 1.8rem 1.1rem; }
+    .contacto { padding: 2rem 1.1rem; }
+    .c-item { font-size: .95rem; }
+    .contacto-legal, footer { font-size: .8rem; }
+
+    .progreso-info { font-size: .85rem; }
+    .fab { width: 52px; height: 52px; }
+  }
+
+  /* Pantallas muy angostas */
+  @media (max-width: 360px) {
+    html { font-size: 17px; }
+    .hero h1 { font-size: 1.55rem; }
+  }
+</style>
 </head>
 <body>
 
@@ -1982,9 +2065,6 @@
           sha256Hex(clave)
         ]);
 
-        console.log('[INASEP debug] hash en Firestore:', hashValido);
-        console.log('[INASEP debug] hash de la clave ingresada:', hashIngresado);
-
         if (hashValido && hashIngresado === hashValido) {
           guardarAccesoVigente();
           overlay.style.display = 'none';
@@ -1992,19 +2072,12 @@
           return;
         }
 
-        let extra = '';
-        if (!hashValido) {
-          extra = ' [No se encontró el documento config/acceso en Firestore, o el campo "clave" está vacío.]';
-        } else if (hashValido.length !== 64) {
-          extra = ' [El campo "clave" en Firestore no parece un hash SHA-256 — tiene ' + hashValido.length + ' caracteres, debería tener 64. ¿Quedó la clave en texto plano en vez del hash?]';
-        }
-        errorMsg.textContent = 'Clave incorrecta. Intenta de nuevo.' + extra;
+        errorMsg.textContent = 'Clave incorrecta. Intenta de nuevo.';
         btn.disabled = false;
         btn.textContent = 'Ingresar';
         input.value = '';
         input.focus();
       } catch (err) {
-        console.error(err);
         errorMsg.textContent = 'No se pudo verificar la clave. Revisa tu conexión a internet e intenta de nuevo.';
         btn.disabled = false;
         btn.textContent = 'Ingresar';
