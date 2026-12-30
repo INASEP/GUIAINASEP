@@ -1,903 +1,118 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Guía de Acreditación SPD · INASEP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <style>
-    :root {
-      --verde:     #1A4226;
-      --verde-md:  #245C35;
-      --verde-lt:  #EBF2EC;
-      --dorado:    #C9A84C;
-      --dorado-dk: #A88430;
-      --dorado-lt: #FAF3E0;
-      --blanco:    #FFFFFF;
-      --fondo:     #F5F6F3;
-      --txt:       #2C3528;
-      --txt-sm:    #5A6354;
-      --brd:       #D0D9D2;
-      --rojo:      #B03030;
-
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 18px;
-      --r-xl: 22px;
-      --sh-sm: 0 1px 2px rgba(26,66,38,.05);
-      --sh-md: 0 1px 2px rgba(26,66,38,.04), 0 12px 28px -12px rgba(26,66,38,.14);
-      --sh-lg: 0 20px 44px -18px rgba(26,66,38,.28);
-      --ease: cubic-bezier(.4,0,.2,1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--fondo);
-      color: var(--txt);
-      line-height: 1.75;
-      font-size: 17px; /* mayor para adultos mayores */
-      -webkit-font-smoothing: antialiased;
-    }
-
-    ::selection { background: var(--dorado); color: var(--verde); }
-
-    a { color: inherit; }
-
-    :focus-visible {
-      outline: 2.5px solid var(--dorado-dk);
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-
-    /* ── BANNER CURSOS ── */
-    .banner-cursos {
-      background: var(--dorado);
-      padding: .7rem 1.2rem;
-      text-align: center;
-      font-size: .88rem;
-      font-weight: 600;
-      color: var(--verde);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: .5rem .8rem;
-    }
-    .banner-cursos a {
-      color: var(--verde);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      white-space: nowrap;
-    }
-    .banner-cursos a:hover { color: #0f2918; }
-
-    /* ── HERO ── */
-    .hero {
-      background:
-        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(201,168,76,.14), transparent 60%),
-        linear-gradient(180deg, #1d4a2a 0%, var(--verde) 55%, #163a24 100%);
-      color: var(--blanco);
-      padding: 3.8rem 1.5rem 3.2rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
-    }
-    /* Logo cuadrado con bordes redondeados — NO oval */
-    .hero-logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 16px;
-      border: 2px solid var(--dorado);
-      object-fit: contain;
-      background: var(--blanco);
-      margin-bottom: 1.4rem;
-      box-shadow: 0 4px 24px rgba(0,0,0,.3);
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .hero-eyebrow {
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--dorado);
-      margin-bottom: .9rem;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.7rem, 4.5vw, 2.8rem);
-      line-height: 1.2;
-      color: var(--blanco);
-      max-width: 620px;
-      margin: 0 auto .6rem;
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--dorado);
-    }
-    .hero-desc {
-      font-size: 1rem;
-      font-weight: 300;
-      max-width: 540px;
-      margin: 0 auto 1.6rem;
-      opacity: .8;
-      line-height: 1.6;
-    }
-    .hero-aviso {
-      display: inline-block;
-      background: rgba(201,168,76,.15);
-      border: 1px solid rgba(201,168,76,.35);
-      border-radius: 8px;
-      padding: .7rem 1.2rem;
-      font-size: .88rem;
-      color: rgba(255,255,255,.9);
-      max-width: 560px;
-    }
-    .hero-aviso strong { color: var(--dorado); }
-
-    /* ── RESUMEN RÁPIDO ── */
-    .resumen {
-      background: var(--verde-md);
-      display: flex;
-      justify-content: center;
-      text-align: center;
-    }
-    .resumen-item {
-      padding: .9rem .8rem;
-    }
-    .resumen-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--dorado);
-      line-height: 1;
-      display: inline;
-    }
-    .resumen-label {
-      font-size: .7rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.8);
-      margin-top: .25rem;
-    }
-
-    /* ── SECCIÓN CURSOS ── */
-    .seccion-cursos {
-      background: var(--blanco);
-      border-bottom: 1px solid var(--brd);
-      padding: 2.5rem 1.5rem;
-    }
-    .seccion-cursos-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .seccion-cursos h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: var(--verde);
-      margin-bottom: .4rem;
-    }
-    .seccion-cursos p {
-      font-size: .95rem;
-      color: var(--txt-sm);
-      max-width: 560px;
-      margin: 0 auto 1.6rem;
-    }
-    .cursos-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1.6rem;
-    }
-    @media (max-width: 540px) { .cursos-grid { grid-template-columns: 1fr; } }
-    .curso-card {
-      background: var(--verde-lt);
-      border: 1px solid #bcd4c2;
-      border-radius: 12px;
-      padding: 1.2rem 1rem;
-      text-align: left;
-      text-decoration: none;
-      color: var(--txt);
-      transition: box-shadow .2s, transform .15s;
-      display: block;
-    }
-    .curso-card:hover {
-      box-shadow: 0 6px 22px rgba(26,66,38,.12);
-      transform: translateY(-2px);
-    }
-    .curso-card .curso-tag {
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--verde-md);
-      background: rgba(26,66,38,.1);
-      display: inline-block;
-      padding: .2rem .6rem;
-      border-radius: 4px;
-      margin-bottom: .6rem;
-    }
-    .curso-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--verde);
-      line-height: 1.3;
-      margin-bottom: .3rem;
-    }
-    .curso-card p { font-size: .85rem; color: var(--txt-sm); margin: 0; }
-
-    /* WA button */
-    .btn-wa {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      background: #25D366;
-      color: var(--blanco);
-      text-decoration: none;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: .85rem 1.8rem;
-      border-radius: 100px;
-      box-shadow: 0 4px 16px rgba(37,211,102,.35);
-      transition: background .2s, transform .15s, box-shadow .2s;
-    }
-    .btn-wa:hover {
-      background: #1DB954;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(37,211,102,.4);
-    }
-    .btn-wa svg { flex-shrink: 0; }
-    .btn-wa-sub { font-size: .8rem; font-weight: 400; opacity: .85; margin-top: .2rem; display: block; }
-
-    /* ── CONTENEDOR ── */
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
-    }
-
-    /* ── SEPARADOR DE SECCIÓN ── */
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.8rem;
-    }
-    .section-label span {
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--dorado-dk);
-      white-space: nowrap;
-    }
-    .section-label::before, .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--brd);
-    }
-
-    /* ── PASO ── */
-    .paso {
-      background: var(--blanco);
-      border-radius: 18px;
-      margin-bottom: 2.2rem;
-      border: 1px solid var(--brd);
-      box-shadow: var(--sh-md);
-      overflow: hidden;
-      transition: box-shadow .25s var(--ease), opacity .6s var(--ease), transform .6s var(--ease);
-    }
-    .paso.oculto { opacity: 0; transform: translateY(18px); }
-    .paso:hover {
-      box-shadow: var(--sh-lg);
-    }
-
-    .paso-header {
-      background: linear-gradient(135deg, var(--verde) 0%, #163a24 100%);
-      padding: 1.35rem 1.7rem;
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      position: relative;
-    }
-    .paso-num {
-      min-width: 46px;
-      height: 46px;
-      background: linear-gradient(160deg, #e0c56c, var(--dorado) 60%, var(--dorado-dk));
-      color: var(--verde);
-      border-radius: 12px;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4);
-    }
-    .paso-titles { flex: 1; }
-    .paso-title {
-      color: var(--blanco);
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -.01em;
-    }
-    .paso-subtitle {
-      color: rgba(255,255,255,.62);
-      font-size: .82rem;
-      margin-top: .2rem;
-      font-weight: 400;
-    }
-
-    .paso-body { padding: 1.8rem 1.8rem 1.9rem; }
-
-    .instruccion {
-      font-size: 1rem;
-      margin-bottom: 1rem;
-      color: var(--txt);
-      line-height: 1.7;
-    }
-    .instruccion strong { color: var(--verde); }
-    .instruccion a { color: var(--verde-md); }
-
-    /* ── CAPTURA ── */
-    .captura {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--brd);
-      margin: 1.4rem -1.8rem 0;
-      background: #eef0ec;
-      position: relative;
-    }
-    .captura:first-child { margin-top: -1.8rem; border-radius: 0; border-left: none; border-right: none; border-top: none; }
-    .captura img {
-      width: 100%;
-      max-width: 100%;
-      display: block;
-      cursor: zoom-in;
-      transition: filter .2s;
-    }
-    .captura:hover img { filter: brightness(1.02); }
-    .captura-label {
-      font-size: .74rem;
-      color: var(--txt-sm);
-      padding: .55rem 1rem;
-      background: var(--fondo);
-      border-top: 1px solid var(--brd);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .captura-label::after {
-      content: '🔍 Ampliar';
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: .72rem;
-      color: var(--verde-md);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* ── LIGHTBOX ── */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(12,20,14,.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 3rem 1.2rem;
-      cursor: zoom-out;
-    }
-    .lightbox.abierto { display: flex; }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 8px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.5);
-    }
-    .lightbox-cerrar {
-      position: absolute;
-      top: 1.2rem; right: 1.4rem;
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.25);
-      color: var(--blanco);
-      font-size: 1.3rem;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-    }
-
-    /* ── DOCS ── */
-    .docs-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: .7rem;
-      margin: 1.2rem 0;
-    }
-    .docs-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: .9rem;
-      padding: .95rem 1.15rem;
-      border-radius: 11px;
-      background: var(--fondo);
-      border: 1px solid var(--brd);
-      font-size: .95rem;
-      transition: box-shadow .2s, transform .15s;
-    }
-    .docs-list li:hover {
-      box-shadow: 0 6px 16px rgba(26,66,38,.08);
-      transform: translateY(-1px);
-    }
-    .docs-list li.obl { border-left: 4px solid var(--verde); }
-    .docs-list li.opt { border-left: 4px solid var(--dorado); }
-    .docs-icon {
-      font-size: 1.05rem; flex-shrink: 0; margin-top: .05rem;
-      width: 34px; height: 34px; border-radius: 9px;
-      background: rgba(26,66,38,.06);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .doc-info { flex: 1; min-width: 0; }
-    .doc-name { font-weight: 700; color: var(--verde); margin-bottom: .2rem; letter-spacing: -.005em; }
-    .doc-desc { font-size: .85rem; color: var(--txt-sm); line-height: 1.55; }
-    .badge-o {
-      font-size: .64rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-      background: var(--verde); color: var(--blanco);
-      padding: .28rem .65rem; border-radius: 100px; white-space: nowrap; align-self: flex-start;
-      flex-shrink: 0; margin-top: .1rem;
-    }
-    .badge-p {
-      font-size: .64rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-      background: var(--dorado-lt); color: var(--dorado-dk);
-      border: 1px solid #e2cd8a;
-      padding: .28rem .65rem; border-radius: 100px; white-space: nowrap; align-self: flex-start;
-      flex-shrink: 0; margin-top: .1rem;
-    }
-
-    /* ── BOTÓN DESCARGA ── */
-    .btn-dl {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: var(--verde);
-      color: var(--blanco);
-      text-decoration: none;
-      font-size: .82rem;
-      font-weight: 600;
-      padding: .55rem 1.1rem;
-      border-radius: var(--r-sm);
-      margin-top: .6rem;
-      box-shadow: 0 2px 8px rgba(26,66,38,.18);
-      transition: background .2s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease);
-    }
-    .btn-dl:hover { background: var(--verde-md); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(26,66,38,.24); }
-    .btn-firma {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--dorado); color: var(--verde);
-      text-decoration: none; font-size: .82rem; font-weight: 700;
-      padding: .55rem 1.1rem; border-radius: var(--r-sm); margin-top: .6rem; margin-left: .5rem;
-      box-shadow: 0 2px 8px rgba(169,132,48,.25);
-      transition: background .2s var(--ease), transform .15s var(--ease), box-shadow .2s var(--ease);
-    }
-    .btn-firma:hover { background: var(--dorado-dk, #A88430); color: var(--blanco); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(169,132,48,.32); }
-
-    /* ── ALERTAS ── */
-    .alerta, .alerta-roja {
-      border-radius: var(--r-md);
-      padding: 1.05rem 1.25rem;
-      font-size: .93rem;
-      margin: 1.2rem 0;
-      line-height: 1.6;
-    }
-    .alerta {
-      background: linear-gradient(180deg, #FFFBEB, #FFF8E0);
-      border: 1px solid #EAD48A;
-      border-left: 4px solid var(--dorado);
-    }
-    .alerta strong { display: block; margin-bottom: .2rem; color: #8a6a00; }
-    .alerta-roja {
-      background: linear-gradient(180deg, #FEF2F2, #FDECEC);
-      border: 1px solid #F3C1BE;
-      border-left: 4px solid var(--rojo);
-    }
-    .alerta-roja strong { display: block; margin-bottom: .2rem; color: var(--rojo); }
-
-    /* ── PREGUNTAS ── */
-    .pregunta-box {
-      background: var(--verde-lt);
-      border: 1px solid #b5ceba;
-      border-radius: var(--r-md);
-      padding: .4rem 1.2rem;
-      margin: 1.1rem 0;
-    }
-    .pregunta-box p {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: .93rem;
-      padding: .8rem 0;
-      border-bottom: 1px solid #cde0d2;
-    }
-    .pregunta-box p:last-child { border-bottom: none; }
-    .pregunta-box p strong { color: var(--verde); font-weight: 700; white-space: nowrap; }
-
-    /* ── SEP ── */
-    .sep { height: 1px; background: var(--brd); margin: 1.4rem 0; }
-
-    /* ── CIERRE ELEGANTE ── */
-    .cierre {
-      background: var(--blanco);
-      border: 1px solid var(--brd);
-      border-top: 4px solid var(--dorado);
-      border-radius: 18px;
-      padding: 2.4rem 1.8rem;
-      text-align: center;
-      margin-top: 1.5rem;
-      box-shadow: 0 1px 2px rgba(26,66,38,.04), 0 12px 28px -12px rgba(26,66,38,.12);
-    }
-    .cierre-escudo {
-      font-size: 2.6rem;
-      margin-bottom: .8rem;
-      display: block;
-    }
-    .cierre h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--verde);
-      margin-bottom: .6rem;
-    }
-    .cierre p {
-      font-size: .97rem;
-      color: var(--txt-sm);
-      max-width: 500px;
-      margin: 0 auto .5rem;
-      line-height: 1.7;
-    }
-    .cierre p strong { color: var(--verde); }
-    .cierre-linea {
-      width: 50px; height: 2px;
-      background: var(--dorado);
-      margin: 1.2rem auto;
-    }
-    .cierre-nota {
-      font-size: .82rem;
-      color: #999;
-      font-style: italic;
-    }
-
-    /* ── CONTACTO ── */
-    .contacto {
-      background: linear-gradient(160deg, var(--verde) 0%, #163a24 100%);
-      border-radius: 18px;
-      padding: 2.6rem 1.6rem;
-      margin-top: 2rem;
-      text-align: center;
-      box-shadow: 0 16px 36px -16px rgba(26,66,38,.35);
-    }
-    .contacto-logo {
-      width: 64px; height: 64px;
-      border-radius: 12px;
-      border: 2px solid var(--dorado);
-      object-fit: contain;
-      background: var(--blanco);
-      margin-bottom: 1.1rem;
-      display: block;
-      margin-left: auto; margin-right: auto;
-    }
-    .contacto h3 {
-      font-family: 'Playfair Display', serif;
-      color: var(--dorado);
-      font-size: 1.35rem;
-      margin-bottom: .25rem;
-    }
-    .contacto .tagline {
-      font-size: .8rem; opacity: .6; margin-bottom: 1.6rem;
-      letter-spacing: .07em; text-transform: uppercase; color: var(--blanco);
-    }
-    .contacto-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .75rem;
-      max-width: 500px;
-      margin: 0 auto 1.4rem;
-    }
-    @media (max-width: 480px) { .contacto-grid { grid-template-columns: 1fr; } }
-    .c-item {
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(201,168,76,.22);
-      border-radius: var(--r-md);
-      padding: .85rem 1rem;
-      text-decoration: none;
-      color: var(--blanco);
-      font-size: .9rem;
-      display: flex; align-items: center; gap: .7rem;
-      transition: background .2s var(--ease), transform .15s var(--ease), border-color .2s var(--ease);
-    }
-    .c-item:hover { background: rgba(255,255,255,.12); border-color: rgba(201,168,76,.4); transform: translateY(-1px); }
-    .c-item span {
-      font-size: 1rem;
-      width: 32px; height: 32px;
-      border-radius: 9px;
-      background: rgba(201,168,76,.16);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .contacto-legal {
-      font-size: .75rem;
-      color: rgba(255,255,255,.4);
-      margin-top: 1.2rem;
-      line-height: 1.6;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 1.5rem 1rem 2rem;
-      font-size: .78rem;
-      color: #aaa;
-      line-height: 1.7;
-    }
-    footer a { color: var(--verde-md); text-decoration: none; }
-
-    @media (max-width: 540px) {
-      body { font-size: 16px; }
-      .paso-body { padding: 1.1rem; }
-      .paso-header { padding: 1rem 1.1rem; }
-    }
-
-    /* ── BARRA DE PROGRESO ── */
-    .progreso-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--blanco);
-      border-bottom: 1px solid var(--brd);
-      box-shadow: 0 2px 10px rgba(0,0,0,.05);
-    }
-    .progreso-track {
-      height: 4px;
-      background: var(--verde-lt);
-      position: relative;
-    }
-    .progreso-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--verde-md), var(--dorado));
-      transition: width .1s linear;
-    }
-    .progreso-info {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .8rem;
-      padding: .5rem 1rem;
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--verde-md);
-    }
-    .progreso-info .p-actual { color: var(--verde); font-weight: 700; }
-    .progreso-hint {
-      color: var(--txt-sm);
-      font-weight: 500;
-      font-size: .74rem;
-      display: none;
-    }
-    @media (min-width: 480px) { .progreso-hint { display: inline; } }
-
-    /* ── BOTONES FLOTANTES ── */
-    .flotantes {
-      position: fixed;
-      right: 1.1rem;
-      bottom: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: .7rem;
-      z-index: 50;
-    }
-    .fab {
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,.22);
-      text-decoration: none;
-      font-size: 1.25rem;
-      transition: transform .15s, box-shadow .2s;
-      border: none;
-      cursor: pointer;
-    }
-    .fab:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.28); }
-    .fab-wa { background: #25D366; color: var(--blanco); }
-    .fab-top {
-      background: var(--verde);
-      color: var(--dorado);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-    }
-    .fab-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-
-    @media print {
-      .progreso-wrap, .flotantes, .banner-cursos, .seccion-cursos, .btn-wa, .doc-prep, .cam-modal { display: none !important; }
-      body { background: #fff; }
-      .paso { break-inside: avoid; box-shadow: none; }
-    }
-
-    /* ── PREPARAR DOCUMENTO ── */
-    .docs-list li { flex-direction: column; align-items: stretch; }
-    .doc-row {
-      display: flex;
-      align-items: flex-start;
-      gap: .9rem;
-      width: 100%;
-    }
-    .doc-prep { margin-top: .7rem; }
-    .prep-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .6rem;
-      width: 100%;
-      background: var(--blanco);
-      border: 1px dashed var(--border2, #bcd4c2);
-      border-radius: var(--r-sm);
-      padding: .55rem .85rem;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--verde-md);
-      cursor: pointer;
-      transition: background .15s var(--ease), border-color .15s var(--ease);
-    }
-    .prep-toggle:hover { background: var(--verde-lt); border-color: var(--verde-md); }
-    .prep-toggle .prep-chevron { transition: transform .2s var(--ease); color: var(--txt-sm); flex-shrink: 0; }
-    .prep-toggle.abierto .prep-chevron { transform: rotate(180deg); }
-    .prep-toggle .prep-badge-listo {
-      background: var(--verde); color: var(--blanco);
-      font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
-      padding: .15rem .5rem; border-radius: 100px; margin-left: .5rem; white-space: nowrap;
-    }
-
-    .prep-panel {
-      margin-top: .6rem;
-      background: var(--fondo);
-      border: 1px solid var(--brd);
-      border-radius: var(--r-md);
-      padding: 1rem 1.1rem 1.1rem;
-    }
-    .prep-panel[hidden] { display: none; }
-    .prep-hint { font-size: .8rem; color: var(--txt-sm); line-height: 1.55; margin-bottom: .85rem; }
-    .prep-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
-    .btn-mini {
-      display: inline-flex; align-items: center; gap: .4rem;
-      background: var(--blanco); color: var(--verde);
-      border: 1px solid var(--brd);
-      font-size: .78rem; font-weight: 600;
-      padding: .5rem .85rem; border-radius: 100px;
-      cursor: pointer;
-      transition: background .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease);
-    }
-    .btn-mini:hover { background: var(--verde-lt); border-color: var(--verde-md); transform: translateY(-1px); }
-    .btn-mini.prep-clear { color: var(--rojo); }
-    .btn-mini.prep-clear:hover { background: #FEF2F2; border-color: var(--rojo); }
-
-    .prep-thumbs {
-      display: flex; flex-wrap: wrap; gap: .5rem;
-      margin-top: .9rem;
-    }
-    .prep-thumb {
-      position: relative;
-      width: 62px; height: 78px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--brd);
-      background: var(--blanco);
-      box-shadow: var(--sh-sm);
-    }
-    .prep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .prep-thumb .prep-thumb-num {
-      position: absolute; bottom: 2px; left: 3px;
-      font-size: .6rem; font-weight: 700; color: #fff;
-      text-shadow: 0 1px 3px rgba(0,0,0,.7);
-    }
-    .prep-thumb .prep-thumb-del {
-      position: absolute; top: 2px; right: 2px;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: rgba(20,30,20,.72); color: #fff;
-      border: none; font-size: .65rem; line-height: 1;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-    }
-
-    .prep-download {
-      display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
-      margin-top: 1rem;
-      padding-top: .9rem;
-      border-top: 1px dashed var(--brd);
-    }
-    .prep-download[hidden] { display: none; }
-    .prep-count { font-size: .78rem; color: var(--txt-sm); }
-
-    /* ── MODAL CÁMARA ── */
-    .cam-modal {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(10,15,10,.94);
-      display: none; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 1.2rem;
-    }
-    .cam-modal.activo { display: flex; }
-    .cam-modal video {
-      max-width: 100%; max-height: 62vh;
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0,0,0,.5);
-      background: #000;
-    }
-    .cam-modal .cam-titulo {
-      color: var(--blanco); font-size: .9rem; font-weight: 600;
-      margin-bottom: 1rem; text-align: center;
-      opacity: .9;
-    }
-    .cam-modal .cam-controles {
-      display: flex; align-items: center; gap: 1.4rem;
-      margin-top: 1.4rem;
-    }
-    .cam-btn {
-      border: none; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--blanco);
-      transition: transform .15s var(--ease);
-    }
-    .cam-btn:hover { transform: scale(1.06); }
-    .cam-btn-shot {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: var(--blanco);
-      border: 4px solid var(--dorado);
-      box-shadow: 0 6px 20px rgba(0,0,0,.4);
-    }
-    .cam-btn-shot::after {
-      content: ''; width: 52px; height: 52px; border-radius: 50%;
-      background: var(--dorado);
-    }
-    .cam-btn-flip, .cam-btn-close {
-      width: 46px; height: 46px; border-radius: 50%;
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.22);
-      font-size: 1.2rem;
-    }
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A4226">
+<title>Guía de Acreditación SPD · INASEP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <style>
-  #inasepOverlay{
+:root{--verde:#1A4226;--verde-md:#245C35;--verde-lt:#EBF2EC;--dorado:#C9A84C;--dorado-dk:#8C6D20;--dorado-lt:#FAF3E0;--fondo:#F5F6F3;--txt:#2C3528;--txt-sm:#5A6354;--brd:#D0D9D2;--rojo:#B03030;--sh:0 1px 2px rgba(26,66,38,.05),0 14px 30px -16px rgba(26,66,38,.22)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--txt);line-height:1.6;font-size:16.5px}
+[hidden]{display:none!important}
+a{color:var(--verde-md)}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.22;color:var(--verde)}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--dorado);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--verde);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:3px solid var(--dorado)}
+.top-row{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.top img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:9px;padding:3px}
+.top-txt{flex:1;min-width:0;font-weight:600;font-size:.92rem;line-height:1.3}
+.top-txt small{display:block;font-weight:400;opacity:.75;font-size:.76rem}
+.btn-indice{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;min-height:40px;padding:0 14px;font-size:.82rem;font-weight:600}
+.barra{height:5px;background:rgba(255,255,255,.18);border-radius:9px;margin:9px auto 0;max-width:640px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--dorado);width:0;transition:width .35s}
+main{max-width:640px;margin:0 auto;padding:18px 14px calc(120px + env(safe-area-inset-bottom))}
+.pantalla{animation:entra .28s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.kicker{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado-dk)}
+.pantalla>h2{font-size:1.55rem;margin:4px 0 14px}
+.card{background:#fff;border:1px solid var(--brd);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.acciones{list-style:none;counter-reset:a}
+.acciones li{counter-increment:a;position:relative;padding:0 0 0 42px;min-height:30px;margin-bottom:12px}
+.acciones li:last-child{margin-bottom:0}
+.acciones li::before{content:counter(a);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.86rem}
+.aviso{border-left:5px solid var(--dorado);background:var(--dorado-lt);border-radius:12px;padding:13px 14px;margin-bottom:14px;font-size:.95rem}
+.aviso.rojo{border-color:var(--rojo);background:#FCEEEE}
+.aviso b:first-child{display:block}
+.lupa{background:#fff;border:1px solid var(--brd);border-radius:18px;overflow:hidden;box-shadow:var(--sh);margin-bottom:14px}
+.lupa-t{padding:10px 14px;font-size:.86rem;font-weight:600;color:var(--verde);background:var(--verde-lt)}
+.recorte{position:relative;overflow:hidden;cursor:zoom-in;width:100%}
+.recorte img{position:absolute;left:0;top:0;max-width:none;display:block}
+.marca{position:absolute;border:3px solid #FF7A00;border-radius:9px;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 7px rgba(255,122,0,.35);pointer-events:none;animation:late 1.6s ease-in-out infinite}
+.marca span{position:absolute;left:-12px;top:-14px;width:25px;height:25px;border-radius:50%;background:#FF7A00;color:#fff;font:700 .8rem/25px Inter,sans-serif;text-align:center}
+@keyframes late{50%{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 12px rgba(255,122,0,.08)}}
+.ver{display:block;width:100%;min-height:46px;background:#fff;border:0;border-top:1px solid var(--brd);color:var(--verde-md);font-weight:600;font-size:.88rem}
+.doc h3{font-family:Inter,sans-serif;font-size:1rem;color:var(--txt)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:6px;background:#FCEEEE;color:var(--rojo)}
+.tag.op{background:var(--verde-lt);color:var(--verde-md)}
+.meta{font-size:.86rem;color:var(--txt-sm);margin-top:3px}
+.frase{display:block;background:var(--verde-lt);border-radius:10px;padding:9px 12px;margin-top:8px;font-style:italic;font-size:.93rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn{flex:1 1 130px;display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);font-weight:600;font-size:.9rem;text-decoration:none;line-height:1.3}
+.btn.lleno{background:var(--verde);color:#fff}
+.btn.oro{background:var(--dorado);border-color:var(--dorado);color:#1c2b14}
+.prep{margin-top:12px;border-top:1px dashed var(--brd);padding-top:10px}
+.prep p{font-size:.85rem;color:var(--txt-sm)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs div{position:relative}
+.thumbs img{width:70px;height:88px;object-fit:cover;border-radius:9px;border:1px solid var(--brd);display:block}
+.thumbs button{position:absolute;right:-7px;top:-7px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--rojo);color:#fff;font-size:.75rem}
+.pregunta{border-top:1px solid var(--brd);padding:12px 0}
+.pregunta:first-child{border:0;padding-top:0}
+.pregunta:last-child{padding-bottom:0}
+.resp{display:block;margin-top:5px;font-size:.92rem;color:var(--verde-md);font-weight:600}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--brd);min-height:48px}
+.check:first-child{border:0}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--verde);margin-top:1px}
+.check input:checked+span{text-decoration:line-through;opacity:.55}
+.ayuda{display:flex;margin:6px 0 0;border-color:var(--brd);color:var(--txt-sm)}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:18px;margin-bottom:14px}
+.hero{text-align:center}
+.hero img{width:104px;margin:6px auto 12px;display:block}
+.hero h1{font-size:2rem;margin:6px 0 10px}
+.datos{display:flex;gap:8px;margin:16px 0}
+.datos div{flex:1;background:#fff;border:1px solid var(--brd);border-radius:14px;padding:11px 6px;font-size:.76rem;color:var(--txt-sm);line-height:1.35}
+.datos b{display:block;font-size:1.05rem;color:var(--verde)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);border-top:1px solid var(--brd);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.nav div{display:flex;gap:10px;max-width:640px;margin:0 auto}
+.nav .btn{flex:0 0 auto;min-height:52px}
+.nav .btn.lleno{flex:1;font-size:1rem}
+.hoja{position:fixed;inset:0;z-index:40;background:rgba(10,30,18,.55);display:flex;align-items:flex-end;justify-content:center}
+.hoja nav{background:#fff;width:100%;max-width:640px;max-height:80vh;overflow:auto;border-radius:22px 22px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom))}
+.hoja button{display:block;width:100%;text-align:left;min-height:48px;background:none;border:0;border-bottom:1px solid var(--brd);padding:8px 4px}
+.hoja button[aria-current]{font-weight:700;color:var(--verde)}
+.visor{position:fixed;inset:0;z-index:50;background:#0b1a10;display:flex;flex-direction:column}
+.visor-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;font-size:.84rem}
+.visor-bar button{min-height:44px;padding:0 16px;border-radius:99px;border:0;background:#fff;color:var(--verde);font-weight:700}
+.visor-area{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.visor-area img{display:block;width:100%;max-width:none;margin-top:12vh}
+.visor-area img.zoom{width:280%;margin-top:0}
+.toast{position:fixed;left:14px;right:14px;bottom:96px;z-index:60;max-width:420px;margin:auto;background:var(--verde);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-size:.9rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pie{font-size:.78rem;color:var(--txt-sm);text-align:center;margin-top:18px}
+@media(min-width:700px){body{font-size:17px}.pantalla>h2{font-size:1.9rem}.visor-area img{max-width:1200px;margin:2vh auto}.visor-area img.zoom{width:180%;max-width:none}}
+body{font-size:19px;color:#1c2418}
+.meta,.prep p,.aviso,.frase{font-size:1rem}.meta{color:#414a3c}
+.acciones li{margin-bottom:18px;min-height:34px}.acciones li::before{width:32px;height:32px;font-size:1rem;top:-1px}
+.lupa-t,.ver{font-size:1rem}.ver{min-height:54px}
+.btn{font-size:1.02rem;min-height:56px}.nav .btn.lleno{font-size:1.15rem}.nav .btn{min-height:60px;font-size:1.02rem}
+.kicker{font-size:.85rem}.tag{font-size:.82rem}.doc h3{font-size:1.1rem}.top-txt small{font-size:.9rem}.btn-indice{font-size:.92rem;min-height:46px}.barra{height:8px}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed var(--verde);border-radius:12px;color:var(--verde);font-weight:600;font-size:1rem;padding:8px 12px;list-style:none}
+summary::-webkit-details-marker{display:none}details[open] summary{margin-bottom:10px}
+.guardar{background:#8E1F1F;color:#fff;border-radius:18px;padding:18px 16px;text-align:center;margin-bottom:16px;border:3px solid var(--dorado)}
+.guardar>b{display:block;font-size:1.05rem;letter-spacing:.06em;margin-bottom:6px}
+.g-btn{display:inline-block;background:#fff;color:#8E1F1F;font-weight:800;font-size:1.5rem;border-radius:12px;padding:8px 28px;margin:10px 0}
+.recuerda{margin-top:12px;background:#FCEEEE;color:#8E1F1F;border-radius:10px;padding:10px 12px;font-size:1rem}
+.cf{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.cf .btn{display:flex;justify-content:center;text-align:center;border:2px solid var(--verde);border-radius:14px;min-height:60px;font-size:1.1rem}.cf .btn.lleno{background:var(--verde);color:#fff}
+.cf-i{font-size:3rem}.cf h2{font-size:1.5rem;margin:4px 0 8px}.cf .btn{width:100%;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#inasepOverlay{
     position:fixed; inset:0; z-index:99999;
     font-family:'Inter',sans-serif;
     background:
@@ -935,89 +150,35 @@
   #inasepOverlay button:disabled{ opacity:.55; cursor:not-allowed; }
   #inasepOverlay .error{ color:#e57373; font-size:.85rem; min-height:1.2em; }
   #inasepContenido{ display:none; }
-</style>
 
-<style id="ajustes-responsivo">
-  /* ===== AJUSTES RESPONSIVOS (móvil) ===== */
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
-  body { font-size: 1rem; overflow-x: hidden; overflow-wrap: break-word; }
-  img, video { max-width: 100%; height: auto; }
-  .docs-list li, .doc-info, .instruccion, .alerta, .alerta-roja { min-width: 0; overflow-wrap: anywhere; }
-  .doc-row { flex-wrap: wrap; }
-  .doc-info { flex: 1 1 200px; }
+#inasepClaveInput{font-size:16px!important}
+#inasepOverlay h1{color:#fff}
 
-  /* Tablet y celulares: todo el texto escala junto (rem) */
-  @media (max-width: 768px) {
-    html { font-size: 17px; }
-    .container { padding: 2rem 1rem 3rem; }
-  }
-
-  /* Celulares */
-  @media (max-width: 540px) {
-    html { font-size: 18px; }              /* letra más grande, no más chica */
-    body { line-height: 1.7; }
-
-    .hero { padding: 2.4rem 1.1rem 2.2rem; }
-    .hero h1 { font-size: 1.75rem; }
-    .hero-desc, .hero-aviso { font-size: .95rem; }
-    .banner-cursos { font-size: .9rem; }
-
-    .paso { margin-bottom: 1.6rem; }
-    .paso-header { padding: 1rem 1rem; gap: .85rem; }
-    .paso-num { min-width: 42px; height: 42px; }
-    .paso-title { font-size: 1.05rem; }
-    .paso-subtitle { font-size: .85rem; }
-    .paso-body { padding: 1.1rem 1rem 1.3rem; }
-
-    .instruccion { font-size: 1rem; }
-    .alerta, .alerta-roja { font-size: .95rem; padding: .95rem 1rem; }
-
-    /* Capturas: se ajustan al ancho real del paso-body (antes se salían) */
-    .captura { margin: 1.2rem -1rem 0; }
-    .captura:first-child { margin-top: -1.1rem; }
-    .captura-label { font-size: .72rem; padding: .6rem .8rem; }
-
-    /* Documentos: etiqueta debajo del título, texto legible */
-    .doc-row { gap: .7rem; }
-    .doc-info { flex: 1 1 calc(100% - 50px); }
-    .doc-name { font-size: 1rem; }
-    .doc-desc { font-size: .9rem; }
-    .badge-o, .badge-p { font-size: .72rem; margin-left: 46px; }
-    .docs-list li { padding: .9rem .85rem; }
-
-    /* Preguntas apiladas, sin que el Sí/No quede apretado */
-    .pregunta-box { padding: .3rem 1rem; }
-    .pregunta-box p { flex-direction: column; gap: .3rem; font-size: .95rem; }
-    .pregunta-box p strong { white-space: normal; }
-
-    /* Botones grandes y fáciles de tocar */
-    .btn-dl, .btn-firma {
-      display: flex; justify-content: center; width: 100%;
-      margin-left: 0; font-size: .95rem; padding: .8rem 1rem; min-height: 48px;
-    }
-    .btn-mini { font-size: .9rem; padding: .7rem 1rem; min-height: 44px; }
-    .prep-toggle { font-size: .9rem; padding: .75rem .9rem; text-align: left; }
-    .prep-hint, .prep-count { font-size: .9rem; }
-    .prep-thumb { width: 72px; height: 90px; }
-
-    .curso-card h3 { font-size: 1.05rem; }
-    .curso-card p { font-size: .9rem; }
-    .btn-wa { width: 100%; justify-content: center; text-align: left; padding: .85rem 1.2rem; }
-
-    .cierre { padding: 1.8rem 1.1rem; }
-    .contacto { padding: 2rem 1.1rem; }
-    .c-item { font-size: .95rem; }
-    .contacto-legal, footer { font-size: .8rem; }
-
-    .progreso-info { font-size: .85rem; }
-    .fab { width: 52px; height: 52px; }
-  }
-
-  /* Pantallas muy angostas */
-  @media (max-width: 360px) {
-    html { font-size: 17px; }
-    .hero h1 { font-size: 1.55rem; }
-  }
+.vg{width:100%;height:100%;display:block}.vg .ojo{animation:parpadeo 4.5s infinite;transform-origin:50% 46%}
+@keyframes parpadeo{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.pensando .vg .halo,.hablando .vg .halo{animation:halo 1s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes halo{50%{transform:scale(1.08);opacity:.45}}
+.fab{position:fixed;right:14px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;background:var(--verde);color:#fff;border:2px solid var(--dorado);border-radius:99px;padding:5px 16px 5px 5px;min-height:56px;font-weight:700;font-size:.86rem;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
+.fab i{width:44px;height:44px;display:block}
+main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+.chat{position:fixed;inset:0;z-index:45;background:rgba(10,30,18,.55);display:flex;align-items:flex-end;justify-content:center}
+.chat-caja{background:var(--fondo);width:100%;max-width:520px;height:92vh;height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.chat-cab{background:var(--verde);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:3px solid var(--dorado)}
+.chat-cab i{width:48px;height:48px;flex:none}
+.chat-cab div{flex:1;line-height:1.3;font-weight:700}.chat-cab small{display:block;font-weight:400;opacity:.8;font-size:.76rem}
+.chat-cab button{min-width:44px;min-height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff}
+.chat-cab button[aria-pressed=true]{background:var(--dorado);color:#1c2b14}
+.msgs{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;line-height:1.55}
+.msg.a{align-self:flex-start;background:#fff;border:1px solid var(--brd);border-bottom-left-radius:5px}
+.msg.u{align-self:flex-end;background:var(--verde);color:#fff;border-bottom-right-radius:5px}
+.chip{align-self:flex-start;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--verde);background:#fff;color:var(--verde);font-weight:600;font-size:.84rem;text-align:left;text-decoration:none;display:inline-flex;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;flex:none}.chips .chip{flex:none}
+.chat-form{display:flex;gap:8px;padding:8px 12px;background:#fff;border-top:1px solid var(--brd)}
+.chat-form input{flex:1;min-width:0;font-size:16px;border:1.5px solid var(--brd);border-radius:99px;padding:0 16px;min-height:48px}
+.chat-form button{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:1.1rem}
+.chat-form button.oyendo{background:var(--rojo)}
+.chat-nota{background:#fff;font-size:.72rem;color:var(--txt-sm);text-align:center;padding:0 12px calc(8px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -1026,7 +187,7 @@
   <div class="card">
     <div class="eyebrow">INASEP</div>
     <h1>Guía de Acreditación SPD</h1>
-    <p class="desc" id="inasepDesc">Ingresa la clave de acceso entregada por tu institución para continuar.</p>
+    <p class="desc" id="inasepDesc">Ingresa la clave entregada por INASEP para continuar.</p>
     <form id="inasepForm" autocomplete="off">
       <input type="password" id="inasepClaveInput" placeholder="Clave de acceso" autofocus/>
       <div class="error" id="inasepError"></div>
@@ -1036,955 +197,168 @@
 </div>
 
 <div id="inasepContenido">
-
-
-<!-- BARRA DE PROGRESO -->
-<div class="progreso-wrap" id="progresoWrap">
-  <div class="progreso-track"><div class="progreso-fill" id="progresoFill"></div></div>
-  <div class="progreso-info">
-    <span>Paso <span class="p-actual" id="pasoActual">–</span> de 11</span>
-    <span class="progreso-hint">Sigue los pasos en orden ↓</span>
-  </div>
-</div>
-
-<!-- BANNER CURSOS -->
-<div class="banner-cursos">
-  📚 Cursos disponibles en INASEP:
-  <a href="https://www.inasep.cl/curso-supervisor-online/" target="_blank">Supervisor de Seguridad Online</a>
-  ·
-  <a href="https://www.inasep.cl/curso-cctv-online/" target="_blank">Operador de Cámaras CCTV Online</a>
-</div>
-
-<!-- HERO -->
-<div class="hero">
-  <img class="hero-logo" src="logo-inasep.png" alt="Logo INASEP"/>
-  <div class="hero-eyebrow">INASEP · Instituto de Capacitación en Seguridad Privada</div>
-  <h1>Guía de Acreditación<br/><em>Plataforma SPD</em></h1>
-  <p class="hero-desc">Instrucciones paso a paso para completar tu solicitud de autorización como Guardia de Seguridad ante la Subsecretaría de Prevención del Delito.</p>
-  <div class="hero-aviso">
-    📋 <strong>Esta es una guía de apoyo.</strong> Todos los pasos aquí descritos debes realizarlos directamente en la plataforma oficial que aparece al inicio de esta guía: <strong>segprivada.minsegpublica.gob.cl</strong>
-  </div>
-</div>
-
-<!-- RESUMEN RÁPIDO -->
-<div class="resumen">
-  <div class="resumen-item"><div class="resumen-num">20–30 min</div><div class="resumen-label">Tiempo estimado del trámite</div></div>
-</div>
-
-<!-- SECCIÓN CURSOS -->
-<div class="seccion-cursos">
-  <div class="seccion-cursos-inner">
-    <h2>¿Ya eres alumno INASEP? Continúa creciendo</h2>
-    <p>Como ex alumno, accedes a <strong>precio preferencial</strong> en nuestros cursos online. Consúltanos directamente por WhatsApp.</p>
-    <div class="cursos-grid">
-      <a class="curso-card" href="https://www.inasep.cl/curso-supervisor-online/" target="_blank">
-        <span class="curso-tag">🎖️ Online</span>
-        <h3>Supervisor de Seguridad Privada</h3>
-        <p>Amplía tus competencias y accede a cargos de mayor responsabilidad en el rubro.</p>
-      </a>
-      <a class="curso-card" href="https://www.inasep.cl/curso-cctv-online/" target="_blank">
-        <span class="curso-tag">📷 Online</span>
-        <h3>Operador de Cámaras de Televigilancia (CCTV)</h3>
-        <p>Especialízate en sistemas de vigilancia y abre nuevas oportunidades laborales.</p>
-      </a>
-    </div>
-    <a class="btn-wa" href="https://wa.me/56944061866?text=Hola%20INASEP%2C%20soy%20ex%20alumno%20y%20quiero%20consultar%20sobre%20precio%20preferencial%20en%20cursos." target="_blank">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Consultar precio preferencial
-      <span class="btn-wa-sub">Respuesta rápida · +56 9 4406 1866</span>
-    </a>
-  </div>
-</div>
-
-<!-- PASOS -->
-<div class="container">
-
-  <div class="section-label"><span>Pasos del proceso</span></div>
-
-  <!-- PASO 1 -->
-  <div class="paso" id="paso-1">
-    <div class="paso-header">
-      <div class="paso-num">1</div>
-      <div class="paso-titles">
-        <div class="paso-title">Ingresa a la Plataforma SPD</div>
-        <div class="paso-subtitle">segprivada.minsegpublica.gob.cl</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <p class="instruccion">Abre tu navegador de internet e ingresa a la dirección: <strong><a href="https://segprivada.minsegpublica.gob.cl/" target="_blank">https://segprivada.minsegpublica.gob.cl/</a></strong><br/>Una vez ahí, haz clic en el botón <strong>"Iniciar Sesión"</strong>, ubicado en la parte superior derecha de la pantalla.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-0.jpg" alt="Pantalla de inicio de la Plataforma de Seguridad Privada" loading="lazy"/>
-        <div class="captura-label">Captura 1 — Página de inicio · Plataforma SPD</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 2 -->
-  <div class="paso" id="paso-2">
-    <div class="paso-header">
-      <div class="paso-num">2</div>
-      <div class="paso-titles">
-        <div class="paso-title">Ingresa con tu ClaveÚnica</div>
-        <div class="paso-subtitle">Luego selecciona "Acceder con correo"</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <p class="instruccion">Escribe tu <strong>RUN</strong> y tu <strong>ClaveÚnica</strong> en los campos indicados, luego haz clic en <strong>"Ingresa"</strong>. Si aún no tienes ClaveÚnica, puedes solicitarla desde la misma pantalla.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-1.png" alt="Pantalla de login con ClaveÚnica" loading="lazy"/>
-        <div class="captura-label">Captura 2 — Login con ClaveÚnica</div>
-      </div>
-      <p class="instruccion" style="margin-top:.8rem">Tras ingresar, selecciona la opción <strong>"Acceder con correo"</strong>.</p>
-    </div>
-  </div>
-
-  <!-- PASO 3 -->
-  <div class="paso" id="paso-3">
-    <div class="paso-header">
-      <div class="paso-num">3</div>
-      <div class="paso-titles">
-        <div class="paso-title">Verifica tu identidad con el código de seguridad</div>
-        <div class="paso-subtitle">Código de 6 caracteres enviado a tu correo</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <p class="instruccion">Revisa tu casilla de correo electrónico — recibirás un mensaje con un <strong>código de 6 caracteres</strong>. Ingrésalo en la pantalla que aparece y haz clic en <strong>"Verificar"</strong>.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-2.png" alt="Pantalla de verificación de código 2FA" loading="lazy"/>
-        <div class="captura-label">Captura 3 — Verificación de código de seguridad</div>
-      </div>
-      <div class="sep"></div>
-      <p class="instruccion">Una vez verificado, aparecerá el menú principal. Selecciona la opción <strong>"Personas Naturales"</strong>.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-3.png" alt="Gestión de autorizaciones - seleccionar Personas Naturales" loading="lazy"/>
-        <div class="captura-label">Captura 4 — Selección: Personas Naturales</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 4 -->
-  <div class="paso" id="paso-4">
-    <div class="paso-header">
-      <div class="paso-num">4</div>
-      <div class="paso-titles">
-        <div class="paso-title">Elige "Guardia de Seguridad" e Inicia la Solicitud</div>
-        <div class="paso-subtitle">Solicitudes de Personas Naturales</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <p class="instruccion">En la pantalla de <strong>Solicitudes de Personas Naturales</strong>, haz clic en <strong>"Guardia de Seguridad"</strong>.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-4.png" alt="Selección: Guardia de Seguridad" loading="lazy"/>
-        <div class="captura-label">Captura 5 — Tipos de solicitud disponibles</div>
-      </div>
-      <p class="instruccion" style="margin-top:1rem">Baja hasta el <strong>final de la página</strong> donde encontrarás las consideraciones del trámite. Lee con atención y luego haz clic en <strong>"Iniciar Solicitud de Autorización"</strong>.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-5.png" alt="Botón iniciar solicitud de autorización" loading="lazy"/>
-        <div class="captura-label">Captura 6 — Iniciar solicitud</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 5 -->
-  <div class="paso" id="paso-5">
-    <div class="paso-header">
-      <div class="paso-num">5</div>
-      <div class="paso-titles">
-        <div class="paso-title">Completa tus Datos Personales</div>
-        <div class="paso-subtitle">Información que usará la SPD para contactarte</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <div class="alerta">
-        <strong>⚠️ Atención — ingresa tus datos con mucho cuidado</strong>
-        El correo electrónico que registres será el único medio oficial de comunicación que usará la Subsecretaría de Prevención del Delito para notificarte sobre el estado de tu solicitud.
-      </div>
-      <p class="instruccion">Completa todos los campos: nombre, RUT, teléfono (9 dígitos), género, nacionalidad, correo electrónico (escríbelo dos veces para confirmar) y tu domicilio completo.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-6.png" alt="Formulario de datos personales" loading="lazy"/>
-        <div class="captura-label">Captura 7 — Formulario de datos personales</div>
-      </div>
-      <div class="sep"></div>
-      <p class="instruccion">A continuación, responde las siguientes preguntas sobre tu formación:</p>
-      <div class="pregunta-box">
-        <p>❓ ¿Cuenta con formación adquirida en una institución de seguridad como Militar, Carabineros u otra? → <strong>Sí / No</strong></p>
-        <p>❓ ¿Realizó el servicio militar? → <strong>Sí / No</strong></p>
-        <p>❓ ¿Cuenta con autorización vigente de la actividad? → <strong>Sí / No</strong></p>
-        <p><span>📌 <strong>ATENCIÓN</strong> Para autorización por primera vez elija NO. (Primera vez curso nueva Ley 21.659 SPD)</p>
-      </div>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-7.png" alt="Preguntas de formación y capacitación" loading="lazy"/>
-        <div class="captura-label">Captura 8 — Preguntas de capacitación y formación</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 6 -->
-  <div class="paso" id="paso-6">
-    <div class="paso-header">
-      <div class="paso-num">6</div>
-      <div class="paso-titles">
-        <div class="paso-title">Sube los documentos — Sección "Datos Cívicos"</div>
-        <div class="paso-subtitle">Fotografía, cédula y certificado de residencia</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <div class="alerta-roja">
-        <strong>🚫 No excedas el tamaño máximo indicado en cada campo</strong>
-        Toma las fotografías en <strong>resolución media</strong> y sube únicamente los documentos que se te solicitan. No adjuntes archivos de más.
-      </div>
-      <ul class="docs-list">
-        <li class="obl" data-doc-id="1">
-        <div class="doc-row">
-          <span class="docs-icon">📷</span>
-          <div class="doc-info">
-            <div class="doc-name">Fotografía para credencial</div>
-            <div class="doc-desc">Formato aceptado: jpeg, jpg, png · Tamaño máximo: 5 MB</div>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="1" onclick="togglePrep(1, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-1" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-1" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(1)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(1)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-1" onclick="clearPrep(1)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-1"></div>
-          <div class="prep-download" id="prepDownload-1" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(1)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-1"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-        <li class="obl" data-doc-id="2">
-        <div class="doc-row">
-          <span class="docs-icon">🪪</span>
-          <div class="doc-info">
-            <div class="doc-name">Copia de cédula de identidad — ambas caras (vigente)</div>
-            <div class="doc-desc">Formato aceptado: jpeg, jpg, png · Tamaño máximo: 5 MB</div>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="2" onclick="togglePrep(2, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-2" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-2" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(2)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(2)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-2" onclick="clearPrep(2)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-2"></div>
-          <div class="prep-download" id="prepDownload-2" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(2)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-2"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-        <li class="opt" data-doc-id="3">
-        <div class="doc-row">
-          <span class="docs-icon">📄</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado de residencia definitiva</div>
-            <div class="doc-desc">Solo para extranjeros · Formato: jpeg, jpg, png · Máximo 5 MB</div>
-          </div>
-          <span class="badge-p">Solo extranjeros</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="3" onclick="togglePrep(3, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-3" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-3" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(3)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(3)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-3" onclick="clearPrep(3)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-3"></div>
-          <div class="prep-download" id="prepDownload-3" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(3)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-3"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-      </ul>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-8.png" alt="Sección Datos Cívicos - subir archivos" loading="lazy"/>
-        <div class="captura-label">Captura 9 — Datos Cívicos</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 7 -->
-  <div class="paso" id="paso-7">
-    <div class="paso-header">
-      <div class="paso-num">7</div>
-      <div class="paso-titles">
-        <div class="paso-title">Sección "Condiciones Físicas y Psíquicas"</div>
-        <div class="paso-subtitle">Certificados médico y psicológico</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <p class="instruccion">Sube los dos certificados que se describen a continuación. Asegúrate de que cada uno contenga <strong>exactamente la redacción indicada</strong>:</p>
-      <div class="alerta">
-        <strong>⏳ Ambos certificados deben tener una vigencia máxima de 6 meses</strong>
-        Si tu certificado médico o psicológico fue emitido hace más de 6 meses, la plataforma podría rechazarlo. Solicita uno reciente antes de continuar.
-      </div>
-      <ul class="docs-list">
-        <li class="obl" data-doc-id="4">
-        <div class="doc-row">
-          <span class="docs-icon">🏥</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado médico general</div>
-            <div class="doc-desc">Debe indicar expresamente: <em>"salud compatible para desempeñarse en funciones de seguridad privada"</em> · <strong>Vigencia máxima: 6 meses</strong><br/>Formato: jpeg, jpg, pdf, png · Máximo 3 MB</div>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="4" onclick="togglePrep(4, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-4" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-4" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(4)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(4)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-4" onclick="clearPrep(4)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-4"></div>
-          <div class="prep-download" id="prepDownload-4" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(4)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-4"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-        <li class="obl" data-doc-id="5">
-        <div class="doc-row">
-          <span class="docs-icon">🧠</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado psicológico</div>
-            <div class="doc-desc">Debe indicar expresamente: <em>"condiciones psíquicas compatibles y adecuadas para el desempeño de funciones en el ámbito de la Seguridad Privada"</em> · <strong>Vigencia máxima: 6 meses</strong><br/>Formato: jpeg, jpg, pdf, png · Máximo 3 MB</div>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="5" onclick="togglePrep(5, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-5" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-5" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(5)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(5)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-5" onclick="clearPrep(5)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-5"></div>
-          <div class="prep-download" id="prepDownload-5" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(5)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-5"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-      </ul>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-9.png" alt="Sección condiciones físicas y psíquicas" loading="lazy"/>
-        <div class="captura-label">Captura 10 — Condiciones físicas y psíquicas</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 8 -->
-  <div class="paso" id="paso-8">
-    <div class="paso-header">
-      <div class="paso-num">8</div>
-      <div class="paso-titles">
-        <div class="paso-title">Sección "Formación"</div>
-        <div class="paso-subtitle">Certificado de estudios y situación militar</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <ul class="docs-list">
-        <li class="obl" data-doc-id="6">
-        <div class="doc-row">
-          <span class="docs-icon">🎓</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado de estudios — 4° Medio</div>
-            <div class="doc-desc">Descárgalo desde <a href="https://certificados.mineduc.cl/mvc/home/index" target="_blank" style="color:var(--verde-md)">certificados.mineduc.cl</a> · Formato: jpeg, jpg, pdf, png · Máximo 3 MB</div>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="6" onclick="togglePrep(6, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-6" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-6" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(6)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(6)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-6" onclick="clearPrep(6)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-6"></div>
-          <div class="prep-download" id="prepDownload-6" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(6)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-6"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-        <li class="opt" data-doc-id="7">
-        <div class="doc-row">
-          <span class="docs-icon">🎖️</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado de situación militar al día</div>
-            <div class="doc-desc">Obligatorio para varones / Opcional para mujeres Descárgalo desde <a href="https://dgmn.cerofilas.gob.cl/" target="_blank" style="color:var(--verde-md)">dgmn.cerofilas.gob.cl</a> · Formato: jpeg, jpg, pdf, png · Máximo 3 MB</div>
-          </div>
-          <span class="badge-p">Varones: Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="7" onclick="togglePrep(7, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-7" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-7" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(7)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(7)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-7" onclick="clearPrep(7)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-7"></div>
-          <div class="prep-download" id="prepDownload-7" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(7)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-7"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-      </ul>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-10.png" alt="Sección Formación - estudios y situación militar" loading="lazy"/>
-        <div class="captura-label">Captura 11 — Formación</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 9 -->
-  <div class="paso" id="paso-9">
-    <div class="paso-header">
-      <div class="paso-num">9</div>
-      <div class="paso-titles">
-        <div class="paso-title">Sección "Competencia"</div>
-        <div class="paso-subtitle">Antecedentes y declaraciones juradas — descarga los formularios aquí</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <p class="instruccion">En esta sección deberás adjuntar varios documentos. A continuación encontrarás el botón de descarga de cada formulario que necesitas completar, firmar y subir.</p>
-      <ul class="docs-list">
-
-        <li class="obl" data-doc-id="8">
-        <div class="doc-row">
-          <span class="docs-icon">🔍</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado de antecedentes para fines especiales</div>
-            <div class="doc-desc">Idealmente del mismo día de esta solicitud · Solo formato PDF · Máximo 2 MB<br/>Obtenible en <a href="https://www.registrocivil.cl" target="_blank" style="color:var(--verde-md)">registrocivil.cl</a></div>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="8" onclick="togglePrep(8, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-8" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-8" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(8)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(8)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-8" onclick="clearPrep(8)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-8"></div>
-          <div class="prep-download" id="prepDownload-8" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(8)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-8"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-
-        <li class="obl" data-doc-id="9">
-        <div class="doc-row">
-          <span class="docs-icon">📝</span>
-          <div class="doc-info">
-            <div class="doc-name">Declaracion Jurada Simple Art46N°6-7-8-9 y10 Ley 21659 UNIFICADA</div>
-            <div class="doc-desc">Formato: jpeg, jpg, pdf, png · Máximo 3 MB</div>
-            <a class="btn-dl" href="https://docs.google.com/document/d/1DUPi5_7vAmLUvVoTIeYWmSmyLuWvz5Iu/export?format=docx" target="_blank" download>⬇ Descargar formulario</a>
-            <a class="btn-firma" href="firma-dj.html?doc=art46-6" target="_blank">✍️ Firmar en línea</a>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="9" onclick="togglePrep(9, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-9" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-9" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(9)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(9)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-9" onclick="clearPrep(9)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-9"></div>
-          <div class="prep-download" id="prepDownload-9" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(9)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-9"></span>
-          </div>
-        </div>
-      </div>
-      </li>   
-
-      </ul>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-11.png" alt="Sección Competencia - antecedentes y declaraciones" loading="lazy"/>
-        <div class="captura-label">Captura 12 — Competencia</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 10 -->
-  <div class="paso" id="paso-10">
-    <div class="paso-header">
-      <div class="paso-num">10</div>
-      <div class="paso-titles">
-        <div class="paso-title">Sección "Capacitación"</div>
-        <div class="paso-subtitle">Certificado de aprobación del curso</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <div class="alerta">
-        <strong>📧 ¿Dónde está el certificado de aprobación?</strong>
-        Es el correo electrónico de notificación de aprobación que la Subsecretaría de Prevención del Delito (SPD) envió directamente a tu casilla de correo. En caso de no tenerlo en correo, lo pude descargar desde: <strong><a href="https://segprivada.minsegpublica.gob.cl/descargar-documentos" target="_blank">https://segprivada.minsegpublica.gob.cl/descargar-documentos/</a></strong><br/>
-      </div>
-      <ul class="docs-list">
-        <li class="obl" data-doc-id="10">
-        <div class="doc-row">
-          <span class="docs-icon">📧</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado de aprobación — Curso de Formación</div>
-            <div class="doc-desc">O captura de pantalla del correo de notificación enviado por la SPD · Formato: jpeg, jpg, pdf, png · Máximo 3 MB</div>
-          </div>
-          <span class="badge-o">Obligatorio</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="10" onclick="togglePrep(10, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-10" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-10" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(10)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(10)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-10" onclick="clearPrep(10)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-10"></div>
-          <div class="prep-download" id="prepDownload-10" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(10)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-10"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-        <li class="opt" data-doc-id="11">
-        <div class="doc-row">
-          <span class="docs-icon">📜</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado de aprobación — Curso de Perfeccionamiento</div>
-            <div class="doc-desc">Si aplica · Máximo 5 MB</div>
-          </div>
-          <span class="badge-p">Opcional</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="11" onclick="togglePrep(11, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-11" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-11" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(11)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(11)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-11" onclick="clearPrep(11)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-11"></div>
-          <div class="prep-download" id="prepDownload-11" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(11)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-11"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-        <li class="opt" data-doc-id="12">
-        <div class="doc-row">
-          <span class="docs-icon">🏅</span>
-          <div class="doc-info">
-            <div class="doc-name">Certificado de aprobación — Curso de Especialización</div>
-            <div class="doc-desc">Si aplica · Máximo 5 MB</div>
-          </div>
-          <span class="badge-p">Opcional</span>
-        </div>
-      <div class="doc-prep">
-        <button type="button" class="prep-toggle" data-prep-toggle="12" onclick="togglePrep(12, this)">
-          <span>📎 ¿Necesitas ayuda para prepararlo? Fotografíalo o súbelo aquí<span class="prep-badge-listo" id="prepBadge-12" hidden></span></span>
-          <span class="prep-chevron">▾</span>
-        </button>
-        <div class="prep-panel" id="prepPanel-12" hidden>
-          <p class="prep-hint">Fotografía el documento con la cámara, o sube una foto que ya tengas guardada en la <strong>galería de fotos de tu celular o computador</strong>. Con eso armamos un <strong>PDF liviano</strong> que puedes descargar y luego subir tú mismo en la plataforma SPD. Nada de esto se envía a ninguna parte — todo ocurre en tu propio dispositivo.</p>
-          <div class="prep-actions">
-            <button type="button" class="btn-mini" onclick="openCam(12)">📷 Cámara</button>
-            <button type="button" class="btn-mini" onclick="trigImg(12)">🖼️ Subir desde galería</button>
-            <button type="button" class="btn-mini prep-clear" id="prepClearBtn-12" onclick="clearPrep(12)" hidden>🗑 Limpiar</button>
-          </div>
-          <div class="prep-thumbs" id="prepThumbs-12"></div>
-          <div class="prep-download" id="prepDownload-12" hidden>
-            <button type="button" class="btn-dl" onclick="generarPrepPdf(12)">📥 Descargar PDF liviano</button>
-            <span class="prep-count" id="prepCount-12"></span>
-          </div>
-        </div>
-      </div>
-      </li>
-      </ul>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-12.jpg" alt="Sección Capacitación - certificado de aprobación" loading="lazy"/>
-        <div class="captura-label">Captura 13 — Capacitación</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PASO 11 -->
-  <div class="paso" id="paso-11">
-    <div class="paso-header">
-      <div class="paso-num">11</div>
-      <div class="paso-titles">
-        <div class="paso-title">Acepta los términos y Envía la Solicitud</div>
-        <div class="paso-subtitle">Último paso — sección "Enviar"</div>
-      </div>
-    </div>
-    <div class="paso-body">
-      <p class="instruccion">Lee con atención la declaración de responsabilidad que aparece en pantalla. Marca la casilla <strong>"Aceptar"</strong> y haz clic en el botón <strong>"Enviar"</strong>.</p>
-      <div class="captura">
-        <img src="GUIA%20ACREDITACION%20SPD-13.png" alt="Pantalla de envío final y aceptación de términos" loading="lazy"/>
-        <div class="captura-label">Captura 14 — Enviar solicitud</div>
-      </div>
-      <div class="alerta">
-        <strong>💾 Descarga tu comprobante antes de cerrar la página</strong>
-        Una vez enviada la solicitud, la plataforma te mostrará un comprobante de trámite iniciado. Descárgalo y guárdalo en un lugar seguro — es tu respaldo oficial del proceso.
-      </div>
-    </div>
-  </div>
-
-  <!-- CIERRE ELEGANTE -->
-  <div class="cierre">
-    <span class="cierre-escudo">🛡️</span>
-    <h3>Tu solicitud ha sido enviada</h3>
-    <div class="cierre-linea"></div>
-    <p>Has completado todos los pasos de tu acreditación ante la Subsecretaría de Prevención del Delito. <strong>El tiempo de respuesta depende exclusivamente de la SPD</strong>, quien revisará tu documentación y te notificará al correo registrado.</p>
-    <p style="margin-top:.8rem">Desde <strong>INASEP</strong> te deseamos mucho éxito en esta nueva etapa de tu carrera en seguridad privada. Fue un honor acompañarte en tu formación.</p>
-    <div class="cierre-linea"></div>
-    <p class="cierre-nota">Guía elaborada por INASEP SpA · Instituto de Capacitación en Seguridad Privada · Quilpué, Valparaíso</p>
-  </div>
-
-  <!-- CONTACTO -->
-  <div class="contacto">
-    <img class="contacto-logo" src="logo-inasep.png" alt="INASEP"/>
-    <h3>INASEP SpA</h3>
-    <p class="tagline">Instituto de Capacitación en Seguridad Privada · OTEC Acreditado</p>
-    <div class="contacto-grid">
-      <a class="c-item" href="https://wa.me/56944061866" target="_blank">
-        <span>💬</span> +56 9 4406 1866
-      </a>
-      <a class="c-item" href="mailto:instituto@inasep.cl">
-        <span>✉️</span> instituto@inasep.cl
-      </a>
-      <a class="c-item" href="https://www.inasep.cl" target="_blank">
-        <span>🌐</span> www.inasep.cl
-      </a>
-      <a class="c-item" href="https://maps.google.com/?q=Aníbal+Pinto+875+Quilpué" target="_blank">
-        <span>📍</span> Aníbal Pinto 875, Quilpué
-      </a>
-    </div>
-    <p class="contacto-legal">
-      Autorizado por la Subsecretaría de Prevención del Delito (SPD) y OS10 · Carabineros de Chile<br/>
-      Ley N° 21.659 · Certificación NCh 2728:2015
-    </p>
-  </div>
-
-</div><!-- /container -->
-
-<footer>
-  Guía elaborada por <a href="https://www.inasep.cl" target="_blank">INASEP SpA</a> · Quilpué, Valparaíso, Chile.<br/>
-  Esta es una guía de apoyo con fines informativos. Los procesos de la plataforma SPD pueden cambiar sin previo aviso.<br/>
-  Para realizar el trámite ingresa directamente a <a href="https://segprivada.minsegpublica.gob.cl/" target="_blank">segprivada.minsegpublica.gob.cl</a>
-</footer>
-
-<!-- MODAL CÁMARA (preparar documentos) -->
-<div class="cam-modal" id="camModal">
-  <div class="cam-titulo" id="camDocName">Fotografiar documento</div>
-  <video id="videoEl" autoplay playsinline muted></video>
-  <canvas id="snapCanvas" style="display:none"></canvas>
-  <div class="cam-controles">
-    <button class="cam-btn cam-btn-flip" id="btnFlip" aria-label="Cambiar cámara">🔄</button>
-    <button class="cam-btn cam-btn-shot" id="btnCapture" aria-label="Tomar foto"></button>
-    <button class="cam-btn cam-btn-close" id="btnCloseCam" aria-label="Cerrar cámara">✕</button>
-  </div>
-</div>
-<input type="file" id="prepImgInput" accept="image/*" multiple style="display:none"/>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="cerrarLightbox()">
-  <button class="lightbox-cerrar" aria-label="Cerrar" onclick="cerrarLightbox(event)">✕</button>
-  <img id="lightboxImg" src="" alt=""/>
-</div>
-
-<!-- BOTONES FLOTANTES -->
-<div class="flotantes">
-  <button class="fab fab-top" id="fabTop" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-  <a class="fab fab-wa" href="https://wa.me/56944061866?text=Hola%20INASEP%2C%20tengo%20una%20duda%20con%20mi%20acreditaci%C3%B3n%20SPD" target="_blank" aria-label="Consultar por WhatsApp">💬</a>
-</div>
-
+<header class="top">
+  <div class="top-row"><img src="logo-inasep.png" alt=""><div class="top-txt">Guía de Acreditación SPD<small id="sub" aria-live="polite">Inicio</small></div><button type="button" class="btn-indice" id="btnIndice">☰ Ver pasos</button></div>
+  <div class="barra"><i id="fill"></i></div>
+</header>
+<main>
+<div class="btns" style="margin:0 0 14px"><button type="button" class="btn oro" id="seguir" hidden>↪ Continuar donde quedé</button></div>
+<section class="pantalla" data-t="Inicio"><div class="hero"><img src="logo-inasep.png" alt="Logo INASEP"><div class="kicker">Instituto de Capacitación en Seguridad Privada</div><h1>Tu acreditación,<br>paso a paso</h1><p>Te acompañamos en tu solicitud como <strong>Guardia de Seguridad</strong> ante la Subsecretaría de Prevención del Delito.</p></div><div class="aviso"><b>📋 Esta es una guía de apoyo</b>El trámite se hace en la plataforma oficial: <strong>segprivada.minsegpublica.gob.cl</strong>. Las imágenes son de computador: en el celular un botón puede estar en otro lugar, pero con el mismo nombre.</div></section><section class="pantalla" data-t="Antes de empezar" hidden><div class="kicker">Antes de empezar</div><h2>Junta tus documentos</h2><div class="aviso rojo"><b>💾 Recuerda siempre</b>Cada vez que subas un documento en la SPD, aprieta <strong>GUARDAR</strong> al tiro.</div><div class="card"><label class="check"><input type="checkbox" data-chk="0"><span>Tu ClaveÚnica y acceso a tu correo</span></label><label class="check"><input type="checkbox" data-chk="1"><span>Fotografía para credencial <small class="meta">(JPG o PNG)</small></span></label><label class="check"><input type="checkbox" data-chk="2"><span>Cédula de identidad vigente, ambos lados</span></label><label class="check"><input type="checkbox" data-chk="3"><span>Certificado médico <small class="meta">(máx. 6 meses)</small></span></label><label class="check"><input type="checkbox" data-chk="4"><span>Certificado psicológico <small class="meta">(máx. 6 meses)</small></span></label><label class="check"><input type="checkbox" data-chk="5"><span>Certificado de 4° Medio</span></label><label class="check"><input type="checkbox" data-chk="6"><span>Situación militar al día <small class="meta">(hombres)</small></span></label><label class="check"><input type="checkbox" data-chk="7"><span>Certificado de antecedentes para fines especiales <small class="meta">(PDF, pídelo el mismo día)</small></span></label><label class="check"><input type="checkbox" data-chk="8"><span>Declaración Jurada Única firmada</span></label><label class="check"><input type="checkbox" data-chk="9"><span>Certificado o correo de aprobación del curso</span></label><label class="check"><input type="checkbox" data-chk="10"><span>Certificado de residencia definitiva <small class="meta">(solo extranjeros)</small></span></label><label class="check"><input type="checkbox" data-chk="11"><span>Certificados institucionales <small class="meta">(solo ex uniformados)</small></span></label></div></section><section class="pantalla" data-t="Entra a la plataforma" data-paso="1" hidden><div class="kicker">Paso 1 de 11</div><h2>Entra a la plataforma</h2><div data-video="1"></div><div class="card"><ol class="acciones"><li>Toca el botón de abajo para abrir la plataforma oficial.</li><li>Aprieta <strong>“Iniciar sesión”</strong>.</li><li>Vuelve a esta guía para seguir.</li></ol></div><div class="btns" style="margin:0 0 14px"><a class="btn oro" href="https://segprivada.minsegpublica.gob.cl/" target="_blank" rel="noopener">Abrir la plataforma SPD ↗</a></div><figure class="lupa"><figcaption class="lupa-t">🔎 El botón está arriba, a la derecha</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-0.jpg" style="aspect-ratio:562/235"><img src="GUIA%20ACREDITACION%20SPD-0.jpg" alt="El botón está arriba, a la derecha" loading="lazy" style="width:222.22%;transform:translate(-55.00%,0.00%)"><div class="marca" style="left:70.89%;top:13.53%;width:25.56%;height:18.53%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-0.jpg">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="1">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Ingresa con ClaveÚnica" data-paso="2" hidden><div class="kicker">Paso 2 de 11</div><h2>Ingresa con ClaveÚnica</h2><div data-video="2"></div><div class="card"><ol class="acciones"><li>Escribe tu <strong>RUN</strong> y tu <strong>ClaveÚnica</strong>.</li><li>Aprieta <strong>“Ingresa”</strong>.</li><li>Después elige <strong>“Acceder con correo”</strong>.</li></ol></div><div class="aviso"><b>¿No tienes ClaveÚnica?</b>Puedes pedirla desde la misma pantalla, en “Solicita tu ClaveÚnica”.</div><figure class="lupa"><figcaption class="lupa-t">🔎 Pantalla de ClaveÚnica</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-1.png" style="aspect-ratio:605/492"><img src="GUIA%20ACREDITACION%20SPD-1.png" alt="Pantalla de ClaveÚnica" loading="lazy" style="width:151.52%;transform:translate(-20.00%,-25.00%)"><div class="marca" style="left:7.27%;top:75.08%;width:86.06%;height:11.69%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-1.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="2">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Escribe el código de tu correo" data-paso="3" hidden><div class="kicker">Paso 3 de 11</div><h2>Escribe el código de tu correo</h2><div data-video="3"></div><div class="card"><ol class="acciones"><li>Abre tu correo y busca el <strong>código de 6 caracteres</strong>.</li><li>Escríbelo y aprieta <strong>“Verificar”</strong>.</li><li>En el menú, elige <strong>“Personas naturales”</strong>.</li></ol></div><div class="aviso"><b>¿No llegó?</b>Revisa también la carpeta de spam o correo no deseado.</div><figure class="lupa"><figcaption class="lupa-t">🔎 Escribe el código y verifica</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-2.png" style="aspect-ratio:591/250"><img src="GUIA%20ACREDITACION%20SPD-2.png" alt="Escribe el código y verifica" loading="lazy" style="width:125.00%;transform:translate(-10.00%,-22.00%)"><div class="marca" style="left:6.12%;top:66.00%;width:84.62%;height:20.20%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-2.png">Ver más grande</button></figure><figure class="lupa"><figcaption class="lupa-t">🔎 Elige “Personas naturales”</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-3.png" style="aspect-ratio:631/438"><img src="GUIA%20ACREDITACION%20SPD-3.png" alt="Elige “Personas naturales”" loading="lazy" style="width:208.33%;transform:translate(0.00%,-28.00%)"><div class="marca" style="left:14.38%;top:35.00%;width:31.46%;height:53.75%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-3.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="3">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Elige “Guardia de Seguridad”" data-paso="4" hidden><div class="kicker">Paso 4 de 11</div><h2>Elige “Guardia de Seguridad”</h2><div data-video="4"></div><div class="card"><ol class="acciones"><li>Toca <strong>“Guardia de Seguridad”</strong>.</li><li>Baja hasta el final y lee las consideraciones.</li><li>Aprieta <strong>“Iniciar solicitud de Autorización”</strong>.</li></ol></div><figure class="lupa"><figcaption class="lupa-t">🔎 La tarjeta correcta</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-4.png" style="aspect-ratio:797/188"><img src="GUIA%20ACREDITACION%20SPD-4.png" alt="La tarjeta correcta" loading="lazy" style="width:142.86%;transform:translate(-6.00%,-22.00%)"><div class="marca" style="left:35.86%;top:19.06%;width:27.29%;height:63.44%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-4.png">Ver más grande</button></figure><figure class="lupa"><figcaption class="lupa-t">🔎 El botón está al final de la página</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-5.png" style="aspect-ratio:658/193"><img src="GUIA%20ACREDITACION%20SPD-5.png" alt="El botón está al final de la página" loading="lazy" style="width:161.29%;transform:translate(-20.00%,-52.00%)"><div class="marca" style="left:33.55%;top:46.74%;width:33.06%;height:22.09%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-5.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="4">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Tus datos y 4 preguntas" data-paso="5" hidden><div class="kicker">Paso 5 de 11</div><h2>Tus datos y 4 preguntas</h2><div data-video="5"></div><div class="aviso"><b>⚠️ Revisa bien tu correo</b>Es el único medio oficial por el que la Subsecretaría te avisará cómo va tu solicitud.</div><div class="card"><ol class="acciones"><li>Completa teléfono (9 dígitos), género, nacionalidad, correo (dos veces) y domicilio.</li><li>Marca la casilla que <strong>confirma tu correo</strong>.</li><li>Aprieta <strong>“Enviar”</strong>. <strong>Todavía no terminas:</strong> falta subir documentos.</li></ol></div><figure class="lupa"><figcaption class="lupa-t">🔎 1) Marca la casilla y 2) aprieta Enviar</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-6.png" style="aspect-ratio:867/296"><img src="GUIA%20ACREDITACION%20SPD-6.png" alt="1) Marca la casilla y 2) aprieta Enviar" loading="lazy" style="width:151.52%;transform:translate(-2.00%,-50.00%)"><div class="marca" style="left:3.33%;top:12.22%;width:91.36%;height:8.22%"><span>1</span></div><div class="marca" style="left:73.33%;top:82.89%;width:9.85%;height:10.89%"><span>2</span></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-6.png">Ver más grande</button></figure><div class="card"><div class="pregunta">¿Perteneciste a las Fuerzas Armadas, de Orden o a Gendarmería?<span class="resp">Responde según tu caso. Si nunca perteneciste: No.</span></div><div class="pregunta">¿Realizaste el servicio militar?<span class="resp">Responde según tu caso.</span></div><div class="pregunta">Inhabilidad del Art. 1°: el personal de la Administración del Estado no puede realizar actividades de seguridad privada, salvo la excepción que indica la ley. ¿Aplica para ti?<span class="resp">Si no trabajas para el Estado: No.</span></div><div class="pregunta">¿Cuentas con autorización vigente de la actividad?<span class="resp">Si es tu primera vez con la nueva Ley 21.659: No.</span></div></div><figure class="lupa"><figcaption class="lupa-t">🔎 Responde y aprieta “Continuar”</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-7.png" style="aspect-ratio:943/619"><img src="GUIA%20ACREDITACION%20SPD-7.png" alt="Responde y aprieta “Continuar”" loading="lazy" style="width:161.29%;transform:translate(0.00%,-24.00%)"><div class="marca" style="left:81.77%;top:91.45%;width:11.77%;height:6.32%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-7.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="5">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Datos Cívicos: foto y cédula" data-paso="6" hidden><div class="kicker">Paso 6 de 11</div><h2>Datos Cívicos: foto y cédula</h2><div data-video="6"></div><div class="guardar"><b>⚠️ MUY IMPORTANTE</b><p>En la página de la SPD, sube <strong>un documento</strong> y aprieta al tiro</p><div class="g-btn">💾 GUARDAR</div><p>Recién después sube el siguiente. Así puedes avanzar sin errores.</p></div><div class="card doc"><span class="tag">Obligatorio</span><h3>📷 Fotografía para credencial</h3><div class="meta">Solo JPG o PNG (no sirve PDF) · máximo 5 MB</div><div class="prep" data-prep="1"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag">Obligatorio</span><h3>🪪 Cédula de identidad vigente, por ambos lados</h3><div class="meta">JPG, PNG o PDF · máximo 5 MB</div><div class="prep" data-prep="2"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag op">Solo extranjeros</span><h3>📄 Certificado de residencia definitiva</h3><div class="meta">JPG, PNG o PDF · máximo 5 MB</div><div class="prep" data-prep="3"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><figure class="lupa"><figcaption class="lupa-t">🔎 Por cada documento: 1) Seleccionar archivo y 2) Guardar</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-8.png" style="aspect-ratio:600/115"><img src="GUIA%20ACREDITACION%20SPD-8.png" alt="Por cada documento: 1) Seleccionar archivo y 2) Guardar" loading="lazy" style="width:222.22%;transform:translate(-47.00%,-20.00%)"><div class="marca" style="left:6.44%;top:25.00%;width:24.00%;height:25.00%"><span>1</span></div><div class="marca" style="left:81.78%;top:34.38%;width:8.22%;height:53.13%"><span>2</span></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-8.png">Ver más grande</button></figure><figure class="lupa"><figcaption class="lupa-t">🔎 Cuando estén todos guardados, aprieta “Siguiente”</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-8.png" style="aspect-ratio:560/86"><img src="GUIA%20ACREDITACION%20SPD-8.png" alt="Cuando estén todos guardados, aprieta “Siguiente”" loading="lazy" style="width:238.10%;transform:translate(-30.00%,-88.00%)"><div class="marca" style="left:43.33%;top:48.33%;width:15.48%;height:35.83%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-8.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="6">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Salud física y psíquica" data-paso="7" hidden><div class="kicker">Paso 7 de 11</div><h2>Salud física y psíquica</h2><div data-video="7"></div><div class="guardar"><b>⚠️ MUY IMPORTANTE</b><p>En la página de la SPD, sube <strong>un documento</strong> y aprieta al tiro</p><div class="g-btn">💾 GUARDAR</div><p>Recién después sube el siguiente. Así puedes avanzar sin errores.</p></div><div class="aviso"><b>⏳ Máximo 6 meses</b>Los dos certificados deben haber sido emitidos hace 6 meses o menos. Revisa que digan la frase exacta.</div><div class="card doc"><span class="tag">Obligatorio</span><h3>🏥 Certificado médico general</h3><div class="meta">JPG, PNG o PDF · máximo 3 MB</div><span class="frase">“salud compatible para desempeñarse en funciones de seguridad privada”</span><div class="prep" data-prep="4"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag">Obligatorio</span><h3>🧠 Certificado psicológico</h3><div class="meta">JPG, PNG o PDF · máximo 3 MB</div><span class="frase">“condiciones psíquicas compatibles y adecuadas para el desempeño de funciones en el ámbito de la Seguridad Privada”</span><div class="prep" data-prep="5"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><figure class="lupa"><figcaption class="lupa-t">🔎 Por cada documento: 1) Seleccionar archivo y 2) Guardar</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-9.png" style="aspect-ratio:590/116"><img src="GUIA%20ACREDITACION%20SPD-9.png" alt="Por cada documento: 1) Seleccionar archivo y 2) Guardar" loading="lazy" style="width:227.27%;transform:translate(-49.00%,-25.00%)"><div class="marca" style="left:6.14%;top:23.89%;width:24.77%;height:22.22%"><span>1</span></div><div class="marca" style="left:87.50%;top:34.44%;width:8.41%;height:45.00%"><span>2</span></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-9.png">Ver más grande</button></figure><figure class="lupa"><figcaption class="lupa-t">🔎 Cuando estén todos guardados, aprieta “Siguiente”</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-9.png" style="aspect-ratio:563/104"><img src="GUIA%20ACREDITACION%20SPD-9.png" alt="Cuando estén todos guardados, aprieta “Siguiente”" loading="lazy" style="width:238.10%;transform:translate(-30.00%,-84.00%)"><div class="marca" style="left:45.71%;top:45.00%;width:15.24%;height:30.62%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-9.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="7">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Formación: estudios y situación militar" data-paso="8" hidden><div class="kicker">Paso 8 de 11</div><h2>Formación: estudios y situación militar</h2><div data-video="8"></div><div class="guardar"><b>⚠️ MUY IMPORTANTE</b><p>En la página de la SPD, sube <strong>un documento</strong> y aprieta al tiro</p><div class="g-btn">💾 GUARDAR</div><p>Recién después sube el siguiente. Así puedes avanzar sin errores.</p></div><div class="card doc"><span class="tag">Obligatorio</span><h3>🎓 Certificado de 4° Medio</h3><div class="meta">JPG, PNG o PDF · máximo 3 MB</div><div class="btns"><a class="btn" href="https://certificados.mineduc.cl/mvc/home/index" target="_blank" rel="noopener">Obtener en MINEDUC ↗</a></div><div class="prep" data-prep="6"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag op">Hombres: obligatorio · Mujeres: opcional</span><h3>🎖️ Certificado de situación militar al día</h3><div class="meta">JPG, PNG o PDF · máximo 3 MB</div><div class="btns"><a class="btn" href="https://dgmn.cerofilas.gob.cl/" target="_blank" rel="noopener">Obtener en la DGMN ↗</a></div><div class="prep" data-prep="7"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><figure class="lupa"><figcaption class="lupa-t">🔎 Por cada documento: 1) Seleccionar archivo y 2) Guardar</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-10.png" style="aspect-ratio:560/114"><img src="GUIA%20ACREDITACION%20SPD-10.png" alt="Por cada documento: 1) Seleccionar archivo y 2) Guardar" loading="lazy" style="width:222.22%;transform:translate(-49.00%,-23.00%)"><div class="marca" style="left:4.89%;top:23.68%;width:26.00%;height:21.05%"><span>1</span></div><div class="marca" style="left:86.00%;top:36.32%;width:8.67%;height:48.42%"><span>2</span></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-10.png">Ver más grande</button></figure><figure class="lupa"><figcaption class="lupa-t">🔎 Cuando estén todos guardados, aprieta “Siguiente”</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-10.png" style="aspect-ratio:523/96"><img src="GUIA%20ACREDITACION%20SPD-10.png" alt="Cuando estén todos guardados, aprieta “Siguiente”" loading="lazy" style="width:238.10%;transform:translate(-30.00%,-84.00%)"><div class="marca" style="left:46.67%;top:45.00%;width:16.19%;height:33.12%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-10.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="8">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Competencia: antecedentes y declaración" data-paso="9" hidden><div class="kicker">Paso 9 de 11</div><h2>Competencia: antecedentes y declaración</h2><div data-video="9"></div><div class="guardar"><b>⚠️ MUY IMPORTANTE</b><p>En la página de la SPD, sube <strong>un documento</strong> y aprieta al tiro</p><div class="g-btn">💾 GUARDAR</div><p>Recién después sube el siguiente. Así puedes avanzar sin errores.</p></div><div class="card doc"><span class="tag">Obligatorio</span><h3>🔍 Certificado de antecedentes para fines especiales</h3><div class="meta"><strong>Solo PDF</strong> · máximo 2 MB · ideal del mismo día. Sube el archivo original que descargas; no le saques foto.</div><div class="btns"><a class="btn" href="https://www.registrocivil.cl" target="_blank" rel="noopener">Obtener en Registro Civil ↗</a></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag">Obligatorio</span><h3>📝 Declaración Jurada Única</h3><div class="meta">JPG, PNG o PDF · máximo 3 MB · Art. 46 N° 6, 7, 8, 9 y 10, Ley 21.659. Descárgala, complétala y fírmala. La plataforma también la ofrece en el enlace azul de esta sección.</div><div class="btns"><a class="btn" href="https://docs.google.com/document/d/1DUPi5_7vAmLUvVoTIeYWmSmyLuWvz5Iu/export?format=docx" target="_blank" rel="noopener">⬇ Descargar formulario</a><a class="btn" href="firma-dj.html?doc=art46-6" target="_blank" rel="noopener">✍️ Firmar en línea</a></div><div class="prep" data-prep="9"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag op">Solo ex uniformados</span><h3>🏛️ Certificados institucionales (Art. 46 N° 7 y N° 10)</h3><div class="meta">Solo para ex miembros de las Fuerzas Armadas, de Orden o Gendarmería. PDF · máximo 10 MB cada uno.</div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><figure class="lupa"><figcaption class="lupa-t">🔎 Por cada documento: 1) Seleccionar archivo y 2) Guardar</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-11.png" style="aspect-ratio:693/129"><img src="GUIA%20ACREDITACION%20SPD-11.png" alt="Por cada documento: 1) Seleccionar archivo y 2) Guardar" loading="lazy" style="width:208.33%;transform:translate(-49.00%,-15.00%)"><div class="marca" style="left:6.46%;top:17.33%;width:18.96%;height:22.00%"><span>1</span></div><div class="marca" style="left:87.08%;top:28.67%;width:8.75%;height:54.67%"><span>2</span></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-11.png">Ver más grande</button></figure><div class="aviso"><b>Para avanzar</b>Con todo guardado, sigue a la pestaña <strong>“Capacitación”</strong>.</div><button type="button" class="btn ayuda" data-ayuda="9">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Capacitación: tu certificado del curso" data-paso="10" hidden><div class="kicker">Paso 10 de 11</div><h2>Capacitación: tu certificado del curso</h2><div data-video="10"></div><div class="guardar"><b>⚠️ MUY IMPORTANTE</b><p>En la página de la SPD, sube <strong>un documento</strong> y aprieta al tiro</p><div class="g-btn">💾 GUARDAR</div><p>Recién después sube el siguiente. Así puedes avanzar sin errores.</p></div><div class="aviso"><b>📧 ¿Dónde está?</b>Es el correo con el que la Subsecretaría te avisó que aprobaste. Si no lo encuentras, descárgalo en la plataforma.</div><div class="btns" style="margin:0 0 14px"><a class="btn" href="https://segprivada.minsegpublica.gob.cl/descargar-documentos" target="_blank" rel="noopener">Descargar mi certificado ↗</a></div><div class="card doc"><span class="tag">Obligatorio</span><h3>🎓 Certificado de aprobación del Curso de Formación</h3><div class="meta">O una captura del correo de la SPD · JPG, PNG o PDF · máximo 3 MB</div><div class="prep" data-prep="10"></div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag op">Opcional</span><h3>📜 Curso de Perfeccionamiento</h3><div class="meta">Solo si lo tienes · máximo 5 MB</div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><div class="card doc"><span class="tag op">Opcional</span><h3>🏅 Curso de Especialización</h3><div class="meta">Solo si lo tienes · máximo 5 MB</div><div class="recuerda">💾 Al subirlo en la SPD, aprieta <strong>GUARDAR</strong> al tiro</div></div><figure class="lupa"><figcaption class="lupa-t">🔎 Por cada documento: 1) Seleccionar archivo y 2) Guardar</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-12.jpg" style="aspect-ratio:453/104"><img src="GUIA%20ACREDITACION%20SPD-12.jpg" alt="Por cada documento: 1) Seleccionar archivo y 2) Guardar" loading="lazy" style="width:227.27%;transform:translate(-49.00%,-19.00%)"><div class="marca" style="left:5.91%;top:23.89%;width:25.68%;height:18.89%"><span>1</span></div><div class="marca" style="left:85.45%;top:33.89%;width:9.32%;height:42.78%"><span>2</span></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-12.jpg">Ver más grande</button></figure><figure class="lupa"><figcaption class="lupa-t">🔎 Cuando estén todos guardados, aprieta “Siguiente”</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-12.jpg" style="aspect-ratio:432/87"><img src="GUIA%20ACREDITACION%20SPD-12.jpg" alt="Cuando estén todos guardados, aprieta “Siguiente”" loading="lazy" style="width:238.10%;transform:translate(-30.00%,-85.00%)"><div class="marca" style="left:47.62%;top:48.67%;width:15.95%;height:30.00%"></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-12.jpg">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="10">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Envía tu solicitud" data-paso="11" hidden><div class="kicker">Paso 11 de 11</div><h2>Envía tu solicitud</h2><div data-video="11"></div><div class="card"><ol class="acciones"><li>Lee la declaración de responsabilidad.</li><li>Marca <strong>“Aceptar”</strong>.</li><li>Aprieta <strong>“Enviar”</strong>.</li><li><strong>Descarga tu comprobante</strong> antes de cerrar la página.</li></ol></div><figure class="lupa"><figcaption class="lupa-t">🔎 1) Aceptar y 2) Enviar</figcaption><div class="recorte" data-ver="GUIA%20ACREDITACION%20SPD-13.png" style="aspect-ratio:450/170"><img src="GUIA%20ACREDITACION%20SPD-13.png" alt="1) Aceptar y 2) Enviar" loading="lazy" style="width:227.27%;transform:translate(-28.00%,-62.00%)"><div class="marca" style="left:47.05%;top:16.67%;width:7.50%;height:21.94%"><span>1</span></div><div class="marca" style="left:50.68%;top:78.06%;width:11.82%;height:14.72%"><span>2</span></div></div><button type="button" class="ver" data-ver="GUIA%20ACREDITACION%20SPD-13.png">Ver más grande</button></figure><button type="button" class="btn ayuda" data-ayuda="11">💬 Me trabé aquí: pedir ayuda por WhatsApp</button></section><section class="pantalla" data-t="Listo" hidden><div class="hero"><div style="font-size:3.4rem">🛡️</div><h1>¡Lo lograste!</h1><p>Si ya apretaste “Enviar”, tu solicitud está en manos de la SPD. <strong>El tiempo de respuesta depende exclusivamente de ellos</strong> y te avisarán al correo que registraste.</p></div><br><div class="aviso"><b>💾 Guarda tu comprobante</b>Es tu respaldo oficial del proceso.</div><div class="card"><h3>¿Seguimos creciendo?</h3><p class="meta">Como ex alumno tienes precio preferencial en nuestros cursos online.</p><div class="btns"><a class="btn" href="https://www.inasep.cl/curso-supervisor-online/" target="_blank" rel="noopener">Supervisor de Seguridad</a><a class="btn" href="https://www.inasep.cl/curso-cctv-online/" target="_blank" rel="noopener">Operador CCTV</a><a class="btn lleno" href="https://wa.me/56944061866?text=Hola%20INASEP%2C%20soy%20ex%20alumno%20y%20quiero%20consultar%20sobre%20precio%20preferencial%20en%20cursos." target="_blank" rel="noopener">Consultar precio</a></div></div><div class="card"><h3>INASEP SpA</h3><p class="meta">Aníbal Pinto 875, Quilpué<br>Autorizado por la SPD y OS10 · Ley N° 21.659 · Certificación NCh 2728:2015</p><div class="btns"><a class="btn" href="https://wa.me/56944061866" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="mailto:instituto@inasep.cl" target="_blank" rel="noopener">Correo</a><a class="btn" href="https://www.inasep.cl" target="_blank" rel="noopener">inasep.cl</a></div></div><p class="pie">Guía informativa. Los procesos de la plataforma SPD pueden cambiar sin previo aviso.</p></section>
+</main>
+<div class="nav"><div><button type="button" class="btn" id="atras" aria-label="Paso anterior">← Atrás</button><button type="button" class="btn lleno" id="sig">Empezar →</button></div></div>
+<div class="hoja" id="confirma" role="alertdialog" aria-modal="true" aria-labelledby="cfT" hidden><div class="cf"><div class="cf-i">💾</div><h2 id="cfT">¿Apretaste “GUARDAR” en cada documento?</h2><p>Si no lo apretaste, el documento no queda subido.</p><button type="button" class="btn lleno" id="siGuarde">Sí, ya los guardé</button><button type="button" class="btn" id="noGuarde">No, volver a revisar</button></div></div>
+<button type="button" class="fab" id="fab"><i><svg class="vg" viewBox="0 0 64 64" aria-hidden="true"><circle class="halo" cx="32" cy="32" r="30" fill="#C9A84C" opacity=".85"/><circle cx="32" cy="32" r="26" fill="#FAF3E0"/><path d="M14 27c0-12 8-17 18-17s18 5 18 17z" fill="#1A4226"/><rect x="12" y="25" width="40" height="5" rx="2.5" fill="#245C35"/><circle cx="32" cy="18" r="4" fill="#C9A84C"/><g class="ojo" fill="#1A4226"><circle cx="24" cy="37" r="3.4"/><circle cx="40" cy="37" r="3.4"/></g><path d="M24 46q8 6 16 0" stroke="#1A4226" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i>Ayuda</button>
+<div class="chat" id="chat" role="dialog" aria-modal="true" aria-label="Vigía, asistente de la guía" hidden><div class="chat-caja">
+<div class="chat-cab"><i id="cara"><svg class="vg" viewBox="0 0 64 64" aria-hidden="true"><circle class="halo" cx="32" cy="32" r="30" fill="#C9A84C" opacity=".85"/><circle cx="32" cy="32" r="26" fill="#FAF3E0"/><path d="M14 27c0-12 8-17 18-17s18 5 18 17z" fill="#1A4226"/><rect x="12" y="25" width="40" height="5" rx="2.5" fill="#245C35"/><circle cx="32" cy="18" r="4" fill="#C9A84C"/><g class="ojo" fill="#1A4226"><circle cx="24" cy="37" r="3.4"/><circle cx="40" cy="37" r="3.4"/></g><path d="M24 46q8 6 16 0" stroke="#1A4226" stroke-width="3" fill="none" stroke-linecap="round"/></svg></i><div>Vigía<small id="estado">Asistente de INASEP</small></div><button type="button" id="voz" aria-pressed="false" aria-label="Leer respuestas en voz alta">🔊</button><button type="button" id="chatX" aria-label="Cerrar">✕</button></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form class="chat-form" id="chatForm"><button type="button" id="mic" aria-label="Hablar" hidden>🎤</button><input id="preg" placeholder="Escribe tu duda…" maxlength="300" autocomplete="off" aria-label="Tu pregunta"><button aria-label="Enviar">➤</button></form>
+<div class="chat-nota">No escribas tu RUT, claves ni códigos. Vigía orienta; el trámite oficial es el de la SPD.</div>
+</div></div>
+<div class="hoja" id="hoja" hidden><nav id="lista" aria-label="Lista de pasos"></nav></div>
+<div class="visor" id="visor" hidden><div class="visor-bar"><span>Toca la imagen para acercar</span><button type="button" id="cerrar">Cerrar</button></div><div class="visor-area"><img id="visorImg" alt="Pantalla completa"></div></div>
 <script>
-  (function () {
-    var pasos = Array.from(document.querySelectorAll('.paso'));
-    var fill = document.getElementById('progresoFill');
-    var pasoActual = document.getElementById('pasoActual');
-    var fabTop = document.getElementById('fabTop');
+// VIDEOS: cuando grabes cada paso, pega aquí el ID de YouTube. Ej: {1:'dQw4w9WgXcQ'}
+const VIDEOS = {};
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pant=$$('.pantalla'), total=$$('[data-paso]').length;
+const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const grabar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let act=0; const guardado=Math.min(leer('guiaPaso',0),pant.length-1);
+function toast(m){$$('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+function ir(n){
+  act=Math.max(0,Math.min(pant.length-1,n));
+  pant.forEach((p,i)=>p.hidden=i!==act);
+  const paso=+pant[act].dataset.paso||0;
+  $('#sub').textContent=paso?`Paso ${paso} de ${total}`:pant[act].dataset.t;
+  $('#fill').style.width=(act/(pant.length-1)*100)+'%';
+  $('#atras').hidden=act===0;
+  $('#sig').textContent=act===0?'Empezar →':act===1?'Ir al paso 1 →':paso===total?'Ya envié mi solicitud ✓':paso?'Listo, siguiente →':'Volver al inicio';
+  $('#seguir').hidden=!(act===0&&guardado>1);
+  if(act>0)grabar('guiaPaso',act);
+  const v=$(`[data-video="${paso}"]`);
+  if(v&&VIDEOS[paso]&&!v.firstChild)v.innerHTML=`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${VIDEOS[paso]}" title="Video del paso ${paso}" allowfullscreen loading="lazy"></iframe>`;
+  window.scrollTo(0,0);
+}
+const seguirAdelante=()=>ir(act===pant.length-1?0:act+1);
+$('#sig').onclick=()=>{const n=+pant[act].dataset.paso;if(n>=6&&n<=10){$('#confirma').hidden=false;$('#siGuarde').focus()}else seguirAdelante()};
+$('#siGuarde').onclick=()=>{$('#confirma').hidden=true;seguirAdelante()};
+$('#noGuarde').onclick=()=>{$('#confirma').hidden=true};
+$('#atras').onclick=()=>ir(act-1);
+$('#seguir').onclick=()=>ir(guardado);
+$('#btnIndice').onclick=()=>{$('#lista').innerHTML=pant.map((p,i)=>`<button type="button" data-ir="${i}"${i===act?' aria-current="step"':''}>${p.dataset.paso?p.dataset.paso+'. ':''}${p.dataset.t}</button>`).join('');$('#hoja').hidden=false};
+$('#hoja').onclick=e=>{const b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir);if(b||e.target.id==='hoja')$('#hoja').hidden=true};
+$$('[data-chk]').forEach(c=>{const m=leer('guiaDocs',{});c.checked=!!m[c.dataset.chk];c.onchange=()=>{const x=leer('guiaDocs',{});x[c.dataset.chk]=c.checked;grabar('guiaDocs',x)}});
+$$('[data-ayuda]').forEach(b=>b.onclick=()=>{const n=b.dataset.ayuda;window.open('https://wa.me/56944061866?text='+encodeURIComponent(`Hola INASEP, me trabé en el paso ${n} (${b.closest('.pantalla').dataset.t}) de la guía de acreditación.`),'_blank')});
 
-    function actualizar() {
-      var scrollTop = window.scrollY;
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      fill.style.width = pct + '%';
+// Visor de capturas
+document.addEventListener('click',e=>{const v=e.target.closest('[data-ver]');if(!v)return;const i=$('#visorImg');i.src=v.dataset.ver;i.className='';$('#visor').hidden=false;document.body.style.overflow='hidden'});
+const cerrar=()=>{$('#visor').hidden=true;document.body.style.overflow=''};
+$('#cerrar').onclick=cerrar;
+$('#visorImg').onclick=e=>e.target.classList.toggle('zoom');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cerrar();$('#hoja').hidden=true}});
 
-      fabTop.classList.toggle('visible', scrollTop > 500);
-
-      var actual = null;
-      pasos.forEach(function (p, i) {
-        var rect = p.getBoundingClientRect();
-        if (rect.top <= 160) actual = i + 1;
-      });
-      pasoActual.textContent = actual || '–';
+// Preparador de documentos (todo ocurre en el teléfono; nada se envía)
+const MB=1024*1024;
+const DOCS={1:{n:'fotografia-credencial',max:5,jpg:true},2:{n:'cedula-ambos-lados',max:5},3:{n:'certificado-residencia',max:5},4:{n:'certificado-medico',max:3},5:{n:'certificado-psicologico',max:3},6:{n:'certificado-4-medio',max:3},7:{n:'situacion-militar',max:3},9:{n:'declaracion-jurada',max:3},10:{n:'certificado-aprobacion',max:3}};
+const paginas={};
+const cargar=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function reducir(img,lado,q){const k=Math.min(1,lado/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return {url:c.toDataURL('image/jpeg',q),w:c.width,h:c.height}}
+function bajar(blob,nombre){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+async function generar(id){
+  const d=DOCS[id],tope=d.max*MB*.9;
+  try{
+    const imgs=await Promise.all(paginas[id].map(cargar));
+    for(const [lado,q] of [[2000,.86],[1700,.8],[1400,.72],[1100,.65],[900,.55]]){
+      const r=imgs.map(i=>reducir(i,lado,q));let blob;
+      if(d.jpg){blob=await (await fetch(r[0].url)).blob()}
+      else{const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});r.forEach((p,n)=>{if(n)pdf.addPage();const k=Math.min(210/p.w,297/p.h),w=p.w*k,h=p.h*k;pdf.addImage(p.url,'JPEG',(210-w)/2,(297-h)/2,w,h)});blob=pdf.output('blob')}
+      if(blob.size<=tope){bajar(blob,d.n+(d.jpg?'.jpg':'.pdf'));toast(`✅ Archivo listo (${(blob.size/MB).toFixed(1)} MB). Búscalo en Descargas.`);return}
     }
-
-    window.addEventListener('scroll', actualizar, { passive: true });
-    window.addEventListener('resize', actualizar);
-    actualizar();
-
-    var lightbox = document.getElementById('lightbox');
-    var lightboxImg = document.getElementById('lightboxImg');
-    document.querySelectorAll('.captura img').forEach(function (img) {
-      img.addEventListener('click', function () {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('abierto');
-      });
-    });
-    window.cerrarLightbox = function (e) {
-      if (e) e.stopPropagation();
-      lightbox.classList.remove('abierto');
-    };
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') cerrarLightbox();
-    });
-
-    var sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if ('IntersectionObserver' in window && !sinMovimiento) {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('oculto');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-      pasos.forEach(function (p) {
-        p.classList.add('oculto');
-        observer.observe(p);
-      });
+    toast('El archivo quedó muy pesado. Quita alguna página.');
+  }catch(e){console.error(e);toast('No se pudo crear el archivo. Prueba con otra foto o abre la guía en Chrome o Safari.')}
+}
+$$('[data-prep]').forEach(box=>{
+  const id=box.dataset.prep,d=DOCS[id];paginas[id]=[];
+  box.innerHTML=`<details><summary>📷 ¿Es de papel? Toca aquí para sacarle foto</summary><p>Sácale una foto aquí y te lo dejamos listo en ${d.jpg?'JPG':'PDF'}. Nada se envía: queda en tu teléfono.</p>
+  <div class="btns"><label class="btn">📷 Tomar foto<input type="file" accept="image/*" capture="${d.jpg?'user':'environment'}" hidden></label><label class="btn">🖼️ Elegir de galería<input type="file" accept="image/*" ${d.jpg?'':'multiple'} hidden></label></div>
+  <div class="thumbs"></div><div class="btns" hidden><button type="button" class="btn lleno">⬇ Descargar ${d.jpg?'JPG':'PDF'} listo</button></div></details>`;
+  const th=box.querySelector('.thumbs'),dl=th.nextElementSibling;
+  const pintar=()=>{th.innerHTML=paginas[id].map((s,i)=>`<div><img src="${s}" alt="Foto ${i+1}"><button type="button" data-q="${i}" aria-label="Quitar foto">✕</button></div>`).join('');dl.hidden=!paginas[id].length};
+  th.onclick=e=>{const b=e.target.closest('[data-q]');if(b){paginas[id].splice(+b.dataset.q,1);pintar()}};
+  dl.firstChild.onclick=()=>generar(id);
+  box.querySelectorAll('input').forEach(inp=>inp.onchange=async()=>{
+    for(const f of [...inp.files]){
+      if(!f.type.startsWith('image/'))continue;
+      const u=URL.createObjectURL(f);
+      try{const p=reducir(await cargar(u),2000,.9).url;if(d.jpg)paginas[id]=[p];else paginas[id].push(p)}catch(e){toast('Esa foto no se pudo leer. Prueba con JPG.')}
+      URL.revokeObjectURL(u);
     }
-  })();
+    inp.value='';pintar();
+  });
+});
+ir(0);
+})();
 </script>
-
 <script>
-  // ── PREPARAR DOCUMENTOS: cámara / imagen / PDF por documento ──
-  var prepDocs = {};      // { id: [dataURL, ...] }
-  var activeCamDoc = null;
-  var pendingPrepDoc = null;
-  var camStream = null;
-  var facingMode = 'environment';
-
-  function nombreDoc(id) {
-    var li = document.querySelector('li[data-doc-id="' + id + '"] .doc-name');
-    return li ? li.textContent.trim() : ('documento-' + id);
+// Pega aquí la URL de tu Worker para activar la inteligencia artificial.
+const AGENTE_URL = '';
+const FAQ = [["documentos necesito requisitos juntar", 0, "Necesitas: ClaveÚnica y tu correo, foto para credencial, cédula, certificados médico y psicológico, 4° Medio, antecedentes, Declaración Jurada Única, certificado del curso y, si eres hombre, situación militar. La lista completa está en “Antes de empezar”."], ["opcion elijo tarjeta guardia cual solicitud", 4, "Elige “Guardia de Seguridad”, baja hasta el final y aprieta “Iniciar solicitud de Autorización”."], ["claveunica clave unica contrasena run", 2, "Entras con tu RUN y tu ClaveÚnica. Si no la tienes, puedes pedirla en la misma pantalla, en “Solicita tu ClaveÚnica”. Después elige “Acceder con correo”."], ["codigo correo llega llego verificar 2fa spam caracteres", 3, "Te llega un código de 6 caracteres a tu correo. Si no lo ves, revisa spam o correo no deseado. Escríbelo y aprieta “Verificar”."], ["pagina direccion link plataforma entrar ingresar iniciar sesion", 1, "Entra a segprivada.minsegpublica.gob.cl y aprieta “Iniciar sesión”, arriba a la derecha."], ["primera vez vigente autorizacion preguntas militar gendarmeria inhabilidad estado marco respondo", 5, "Si es tu primera vez con la Ley 21.659, en “autorización vigente” va No. En Fuerzas Armadas y servicio militar respondes según tu caso. La inhabilidad es para personal del Estado: si no trabajas para el Estado, va No."], ["foto fotografia credencial selfie jpg", 6, "La foto para credencial va en JPG o PNG, no sirve PDF, y pesa máximo 5 MB. En el paso 6 puedes tomarla y descargarla lista."], ["cedula carnet identidad ambos lados", 6, "Sube la cédula vigente por ambos lados, en JPG, PNG o PDF, máximo 5 MB. En el paso 6 puedes juntar las dos fotos en un PDF."], ["extranjero residencia definitiva", 6, "El certificado de residencia definitiva es solo para extranjeros. JPG, PNG o PDF, máximo 5 MB."], ["guardar guardo adjunto quedo subio subir archivo", 6, "En la SPD, sube un documento y aprieta “Guardar” al tiro, antes de subir el siguiente. Sin “Guardar” no queda en tu solicitud."], ["medico psicologico salud certificados vencido meses frase decir", 7, "Necesitas certificado médico y psicológico de 6 meses o menos, cada uno con la frase exacta que aparece en el paso 7. Máximo 3 MB."], ["estudios medio mineduc cuarto", 8, "El certificado de 4° Medio se obtiene en certificados.mineduc.cl. Máximo 3 MB."], ["situacion militar dgmn mujer hombre varon", 8, "El certificado de situación militar es obligatorio para hombres y opcional para mujeres. Se obtiene en dgmn.cerofilas.gob.cl."], ["antecedentes registro civil fines especiales", 9, "El certificado de antecedentes para fines especiales va solo en PDF, máximo 2 MB, ideal del mismo día. Sube el original que descargas, no una foto."], ["declaracion jurada firmar firma formulario", 9, "En el paso 9 puedes descargar la Declaración Jurada Única o firmarla en línea. Máximo 3 MB."], ["aprobacion curso capacitacion diploma", 10, "Sirve el certificado o una captura del correo en que la SPD te avisó que aprobaste. También puedes descargarlo en segprivada.minsegpublica.gob.cl/descargar-documentos"], ["enviar termine comprobante final aceptar", 11, "Marca “Aceptar”, aprieta “Enviar” y descarga tu comprobante antes de cerrar la página."], ["demora demoran tiempo respuesta resultado plazo", 0, "Hacer el trámite toma unos 20 a 30 minutos. La respuesta depende exclusivamente de la SPD y llega al correo que registraste."], ["pesa pesado megas mb grande tamano descargar pdf", 0, "En cada documento en papel, usa “Tomar foto” o “Elegir de galería” y descarga el archivo: la guía lo achica sola. Si no descarga, abre la guía en Chrome o Safari."]];
+(function(){
+const $=s=>document.querySelector(s);
+const msgs=$('#msgs'),chat=$('#chat'),inp=$('#preg');
+const historial=[];let ocupado=false,leer=false;
+const paso=()=>+(document.querySelector('.pantalla:not([hidden])')?.dataset.paso||0);
+const limpiar=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const ocultar=t=>t.replace(/\b\d{1,2}\.?\d{3}\.?\d{3}\s*-?\s*[\dkK]\b/g,'[dato oculto]').replace(/[^\s@]+@[^\s@]+\.\w+/g,'[dato oculto]');
+function burbuja(t,q){const d=document.createElement('div');d.className='msg '+q;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function accion(txt,fn){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=txt;b.onclick=fn;msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight}
+function irPaso(n){cerrar();document.querySelector('#btnIndice').click();[...document.querySelectorAll('#lista button')][n+1].click()}
+function whatsapp(){const n=paso(),u=historial.filter(h=>h.role==='user').pop();window.open('https://wa.me/56944061866?text='+encodeURIComponent(`Hola INASEP, necesito ayuda con la guía de acreditación${n?' (paso '+n+')':''}.${u?' Mi duda: '+u.content:''}`),'_blank')}
+function local(q){
+  const w=limpiar(q).split(/\W+/).filter(x=>x.length>1);let mejor=null,max=0;
+  for(const f of FAQ){const k=f[0].split(' ');let s=w.filter(x=>k.some(y=>x===y||(y.length>4&&x.startsWith(y.slice(0,5))))).length;if(s&&f[1]===paso())s+=.5;if(s>max){max=s;mejor=f}}
+  return mejor?{t:mejor[2],p:mejor[1]}:{t:'Esa no la tengo con seguridad y prefiero no inventarte. Escríbele al equipo de INASEP y te ayudan.',p:0,wa:true};
+}
+function estado(c,t){const x=$('#cara');x.className=c;$('#estado').textContent=t||'Asistente de INASEP'}
+function hablar(t){if(!leer||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-CL';const v=speechSynthesis.getVoices().find(v=>/^es[-_](CL|US|MX|419)/i.test(v.lang));if(v)u.voice=v;u.onstart=()=>estado('hablando','Hablando…');u.onend=u.onerror=()=>estado('');speechSynthesis.speak(u)}
+async function preguntar(q){
+  q=ocultar(q.trim());if(!q||ocupado)return;ocupado=true;
+  burbuja(q,'u');historial.push({role:'user',content:q});estado('pensando','Pensando…');
+  const b=burbuja('…','a');let r=null;
+  if(AGENTE_URL){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+    try{const x=await fetch(AGENTE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paso:paso(),mensajes:historial.slice(-6)}),signal:c.signal});
+      if(x.ok){const j=await x.json();if(j.respuesta)r={t:j.respuesta,p:0}}}catch(e){}
+    clearTimeout(t);
   }
-
-  function togglePrep(id, btn) {
-    var panel = document.getElementById('prepPanel-' + id);
-    var abrir = panel.hasAttribute('hidden');
-    panel.toggleAttribute('hidden', !abrir);
-    btn.classList.toggle('abierto', abrir);
-  }
-
-  function renderPrepThumbs(id) {
-    var pages = prepDocs[id] || [];
-    var thumbs = document.getElementById('prepThumbs-' + id);
-    var dl = document.getElementById('prepDownload-' + id);
-    var count = document.getElementById('prepCount-' + id);
-    var clearBtn = document.getElementById('prepClearBtn-' + id);
-    var badge = document.getElementById('prepBadge-' + id);
-
-    thumbs.innerHTML = pages.map(function (src, i) {
-      return '<div class="prep-thumb"><img src="' + src + '" alt="Página ' + (i + 1) + '"/>' +
-        '<span class="prep-thumb-num">' + (i + 1) + '</span>' +
-        '<button type="button" class="prep-thumb-del" onclick="removePrepPage(' + id + ',' + i + ')" aria-label="Eliminar página">✕</button></div>';
-    }).join('');
-
-    var hay = pages.length > 0;
-    dl.toggleAttribute('hidden', !hay);
-    clearBtn.toggleAttribute('hidden', !hay);
-    badge.toggleAttribute('hidden', !hay);
-    if (hay) badge.textContent = '✓ ' + pages.length + (pages.length === 1 ? ' pág.' : ' págs.');
-    count.textContent = hay ? pages.length + (pages.length === 1 ? ' página lista' : ' páginas listas') : '';
-  }
-
-  function removePrepPage(id, idx) {
-    prepDocs[id].splice(idx, 1);
-    renderPrepThumbs(id);
-  }
-
-  function clearPrep(id) {
-    prepDocs[id] = [];
-    renderPrepThumbs(id);
-    toastPrep('Páginas eliminadas');
-  }
-
-  function toastPrep(msg) {
-    var t = document.createElement('div');
-    t.textContent = msg;
-    t.style.cssText = 'position:fixed;left:50%;bottom:5.5rem;transform:translateX(-50%);background:var(--verde);color:#fff;padding:.6rem 1.1rem;border-radius:100px;font-size:.82rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:300;transition:opacity .3s;';
-    document.body.appendChild(t);
-    setTimeout(function () { t.style.opacity = '0'; }, 1600);
-    setTimeout(function () { t.remove(); }, 2000);
-  }
-
-  // ── Cámara ──
-  function openCam(id) {
-    activeCamDoc = id;
-    document.getElementById('camDocName').textContent = 'Fotografiando: ' + nombreDoc(id);
-    startStream();
-  }
-
-  async function startStream() {
-    try {
-      if (camStream) camStream.getTracks().forEach(function (t) { t.stop(); });
-      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facingMode }, audio: false });
-      document.getElementById('videoEl').srcObject = camStream;
-      document.getElementById('camModal').classList.add('activo');
-    } catch (err) {
-      toastPrep('No se pudo acceder a la cámara');
-    }
-  }
-
-  document.getElementById('btnCapture').addEventListener('click', function () {
-    var v = document.getElementById('videoEl'), c = document.getElementById('snapCanvas');
-    c.width = v.videoWidth; c.height = v.videoHeight;
-    c.getContext('2d').drawImage(v, 0, 0);
-    if (!prepDocs[activeCamDoc]) prepDocs[activeCamDoc] = [];
-    prepDocs[activeCamDoc].push(c.toDataURL('image/jpeg', 0.9));
-    renderPrepThumbs(activeCamDoc);
-    toastPrep('📸 Foto añadida');
-  });
-
-  document.getElementById('btnFlip').addEventListener('click', function () {
-    facingMode = facingMode === 'environment' ? 'user' : 'environment';
-    startStream();
-  });
-
-  document.getElementById('btnCloseCam').addEventListener('click', function () {
-    if (camStream) { camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null; }
-    document.getElementById('camModal').classList.remove('activo');
-  });
-
-  // ── Subir imagen ──
-  function trigImg(id) {
-    pendingPrepDoc = id;
-    var f = document.getElementById('prepImgInput');
-    f.value = ''; f.click();
-  }
-  document.getElementById('prepImgInput').addEventListener('change', function (e) {
-    var files = Array.from(e.target.files).filter(function (f) { return f.type.startsWith('image/'); });
-    if (!files.length) return;
-    var id = pendingPrepDoc, done = 0;
-    if (!prepDocs[id]) prepDocs[id] = [];
-    files.forEach(function (f) {
-      var r = new FileReader();
-      r.onload = function (ev) {
-        prepDocs[id].push(ev.target.result);
-        if (++done === files.length) { renderPrepThumbs(id); toastPrep(files.length + (files.length !== 1 ? ' imágenes añadidas' : ' imagen añadida')); }
-      };
-      r.readAsDataURL(f);
-    });
-  });
-
-  // ── Generar PDF liviano ──
-  async function generarPrepPdf(id) {
-    var pages = prepDocs[id] || [];
-    if (!pages.length) return;
-    try {
-      var jsPDF = window.jspdf.jsPDF;
-      var pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      var pW = 210, pH = 297;
-      for (var i = 0; i < pages.length; i++) {
-        if (i > 0) pdf.addPage();
-        var img = new Image(); img.src = pages[i];
-        await new Promise(function (r) { img.onload = r; });
-        var ia = img.width / img.height, pa = pW / pH, dW, dH, x, y;
-        if (ia > pa) { dW = pW; dH = pW / ia; x = 0; y = (pH - dH) / 2; }
-        else { dH = pH; dW = pH * ia; x = (pW - dW) / 2; y = 0; }
-        pdf.addImage(pages[i], pages[i].indexOf('image/png') > -1 ? 'PNG' : 'JPEG', x, y, dW, dH, undefined, 'FAST');
-      }
-      var slug = nombreDoc(id).toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      pdf.save((slug || 'documento') + '.pdf');
-      toastPrep('✅ PDF listo (' + pages.length + (pages.length === 1 ? ' página)' : ' páginas)'));
-    } catch (err) {
-      console.error(err);
-      toastPrep('Error al generar el PDF');
-    }
-  }
+  if(!r)r=local(q);
+  b.textContent=r.t;historial.push({role:'assistant',content:r.t});estado('');
+  const m=r.p||+(r.t.match(/paso (\d{1,2})/i)||[])[1]||0;
+  if(m>=1&&m<=11&&m!==paso())accion(`Ir al paso ${m} →`,()=>irPaso(m));
+  if(r.wa||/whatsapp|equipo de inasep/i.test(r.t))accion('💬 Hablar con INASEP',whatsapp);
+  hablar(r.t);msgs.scrollTop=msgs.scrollHeight;ocupado=false;
+}
+const SUG={0:['¿Qué documentos necesito?','¿Cuánto demora?'],1:['¿Cuál es la página?'],2:['No tengo ClaveÚnica'],3:['No me llega el código'],4:['¿Cuál opción elijo?'],5:['¿Qué respondo en las preguntas?'],6:['¿La foto puede ser PDF?','¿Cómo subo la cédula?'],7:['¿Qué deben decir los certificados?'],8:['¿Dónde saco el 4° Medio?','¿Situación militar si soy mujer?'],9:['¿Cómo firmo la declaración?','¿El antecedente puede ser foto?'],10:['¿Qué certificado del curso sirve?'],11:['¿Qué hago después de enviar?']};
+function abrir(){
+  chat.hidden=false;document.body.style.overflow='hidden';const n=paso();
+  if(!msgs.firstChild)burbuja(`¡Hola! Soy Vigía 👋 Te ayudo con tu acreditación.${n?' Veo que vas en el paso '+n+'.':''} ¿Qué no se entiende?`,'a');
+  const c=$('#chips');c.textContent='';
+  [...(SUG[n]||[]),'El archivo pesa mucho','💬 Hablar con una persona'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=()=>t.startsWith('💬')?whatsapp():preguntar(t);c.appendChild(b)});
+}
+function cerrar(){chat.hidden=true;document.body.style.overflow='';window.speechSynthesis?.cancel();estado('')}
+$('#fab').onclick=abrir;$('#chatX').onclick=cerrar;chat.onclick=e=>{if(e.target===chat)cerrar()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!chat.hidden)cerrar()});
+document.querySelectorAll('[data-ayuda]').forEach(b=>{b.textContent='🤝 Me trabé aquí: preguntarle a Vigía';b.onclick=abrir});
+$('#chatForm').onsubmit=e=>{e.preventDefault();const q=inp.value;if(ocupado)return;inp.value='';preguntar(q)};
+$('#voz').onclick=e=>{leer=!leer;e.currentTarget.setAttribute('aria-pressed',leer);if(!leer)speechSynthesis?.cancel();else hablar(msgs.querySelector('.msg.a:last-of-type')?.textContent||'Voz activada')};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const m=$('#mic');m.hidden=false;const r=new SR();r.lang='es-CL';
+  r.onresult=e=>preguntar(e.results[0][0].transcript);r.onend=()=>m.classList.remove('oyendo');r.onerror=()=>m.classList.remove('oyendo');
+  m.onclick=()=>{try{r.start();m.classList.add('oyendo')}catch(e){r.stop()}}}
+})();
 </script>
-
-
 </div>
 
 <script type="module">
